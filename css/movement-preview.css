@@ -1,0 +1,52 @@
+:root{color-scheme:dark;--paper:#191a18;--ink:#f2eee5;--muted:#b5b2a8;--rule:#494a42;--gold:#dbc49c;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{width:min(100%,1136px);margin:0 auto;padding:clamp(18px,4vw,48px) clamp(16px,4vw,48px) 4rem}
+a{color:inherit;text-underline-offset:.22em}
+.back{display:inline-block;color:var(--muted);font-size:.87rem;text-decoration:none;padding:.3rem 0}
+.back:hover{text-decoration:underline;color:var(--ink)}
+header{margin:clamp(22px,4vw,48px) 0 1.3rem}
+.eyebrow,figcaption span{color:var(--gold);font:600 .76rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{margin:0}
+h1,h2,figcaption b{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(2.4rem,6vw,4.8rem);letter-spacing:-.052em;line-height:1.02;margin:.4rem 0 .65rem}
+.lede,.watch,#setup{max-width:72ch;color:var(--muted);margin:.35rem 0}
+.picker,.controls,.stills,.move-heading,figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+button,select{color:var(--ink);background:#222420;border:1px solid var(--rule);border-radius:7px;font:inherit;cursor:pointer}
+button{min-height:42px;padding:.4rem .8rem}
+button:hover,select:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.picker{margin:1.25rem 0 1.5rem}
+.picker button{font-size:.875rem;text-align:left}
+.picker button span{font:500 .76rem var(--mono);color:var(--muted);margin-right:.4rem}
+.picker [aria-pressed=true],#play{color:#211e19;background:#dfcaa7;border-color:#dfcaa7}
+.picker [aria-pressed=true] span{color:#514535}
+.move-heading{justify-content:space-between;border-top:1px solid var(--rule);padding:.95rem 0 0}
+h2{font-size:clamp(1.65rem,4.1vw,2.6rem);line-height:1.15;letter-spacing:-.028em;margin:0}
+#phase{font:500 .78rem/1.5 var(--mono);color:var(--gold)}
+.watch{margin:.35rem 0 1rem}
+.pair,.closer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,2.1vw,1.5rem)}
+figure{min-width:0;margin:0}
+.stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:8px;isolation:isolate}
+.studio{background:linear-gradient(#e8eee6,#cbd6c8)}
+.ink{background:#f3ecdd}
+.stage canvas{display:block;width:100%!important;height:100%!important;position:absolute;inset:0}
+.fallback{position:absolute;inset:0;display:grid;align-content:center;padding:1.2rem;text-align:center;color:#25332f;margin:0}
+[hidden]{display:none!important}
+figcaption{justify-content:space-between;gap:.2rem .7rem;padding:.4rem 0}
+figcaption b{font-size:1.12rem}
+figcaption span{font-size:.76rem;color:var(--muted)}
+.controls{margin:.8rem 0 1.1rem;padding:.75rem 0;border-block:1px solid var(--rule);gap:.6rem .8rem}
+.controls button{font-size:.87rem;min-width:76px}
+.controls label{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-size:.875rem}
+.scrub{flex:1 1 150px}
+input[type=range]{flex:1;width:100%;min-width:40px;accent-color:var(--gold);cursor:pointer}
+select{height:42px;appearance:none;padding:0 1.5rem 0 .5rem;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+.closer{gap:1rem 2rem}
+.stills{margin:.45rem 0}
+.stills button{font-size:.875rem;min-height:40px}
+#reference{margin-top:1.3rem;border-top:1px solid var(--rule);padding-top:.65rem}
+summary{cursor:pointer;color:var(--muted);width:fit-content;padding:.4rem 0;text-decoration:underline;text-underline-offset:3px}
+#reference figure{max-width:460px;margin:.65rem 0}
+@media(max-width:650px){.pair,.closer{grid-template-columns:1fr}.pair{gap:.75rem}.stage{aspect-ratio:16/9}.picker{gap:.34rem;margin-bottom:1rem}.picker button{padding:.35rem .5rem}.move-heading{gap:.2rem .65rem}.controls .scrub{order:4;flex-basis:100%}.controls{gap:.45rem}.controls button{min-width:64px}.controls label:last-child{margin-left:auto}}
+@media(max-width:370px){.picker button{width:100%}.controls label:last-child{margin-left:0}}

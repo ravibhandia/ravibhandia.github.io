@@ -2,9 +2,9 @@
 <html lang="en" data-visualize-standalone>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Ravi Bhandia's Mobility A, B, and C routines with animated setup, dosage, movement cues, and guardrails.">
+<meta name="description" content="Ravi Bhandia's Mobility A, B and C training routines and an optional everyday pelvic-floor relaxation sequence, with demos and mobile sessions.">
 <title>Mobility Routines — Ravi Bhandia</title>
 <style>:root {
   color-scheme: light dark;
@@ -819,6 +819,7 @@ svg {
   color: var(--destructive);
 }
 </style>
+<link rel="stylesheet" href="../css/mobility-session.css">
 </head>
 <body>
 <div id="pmg-root">
@@ -847,6 +848,23 @@ svg {
     #pmg-root .days { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
     #pmg-root .btn { min-height:44px; }
     #pmg-root .day { border-radius:999px; }
+    #pmg-root .primer[hidden],#pmg-root .footer[hidden],#pmg-root [data-demo-side][hidden],#pmg-root #daily-clock[hidden]{display:none!important}
+    #pmg-root #daily-clock{position:absolute;z-index:1;top:.45rem;left:.45rem;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:6px;padding:.24rem .48rem;font:600 .78rem/1.25 var(--font-mono);font-variant-numeric:tabular-nums;pointer-events:none}
+    #pmg-root .pose:has(#daily-clock:not([hidden])) .pilot-badge{padding-top:.35rem}
+    #mobility-session .ms-tools:has([data-demo-side]:not([hidden])){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.22rem}
+    #mobility-session .ms-tools:has([data-demo-side]:not([hidden])) button{padding:.25rem;min-width:0;margin:0}
+    #pmg-root .primer { border:1px solid var(--border); border-radius:12px; margin:0 0 1.25rem; padding:clamp(.9rem,2vw,1.4rem); scroll-margin-top:1rem; }
+    #pmg-root .primer h2 { font:400 clamp(1.35rem,4vw,1.85rem)/1.2 Georgia,serif; margin:.25rem 0 .45rem; }
+    #pmg-root .primer p { margin:.35rem 0; }
+    #pmg-root .primer ol { counter-reset:primer; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; padding:0; margin:1rem 0; }
+    #pmg-root .primer li { counter-increment:primer; border-top:1px solid var(--border); padding:.65rem 0 0; line-height:1.5; }
+    #pmg-root .primer li::before { content:"0" counter(primer); display:block; font:600 .7rem/1.4 var(--font-mono); color:var(--muted-foreground); }
+    #pmg-root .primer a, #pmg-root .primer-return { text-decoration:underline; text-underline-offset:3px; color:var(--foreground); }
+    #pmg-root .primer li a { display:inline-block; padding:.3rem 0; font-weight:650; }
+    #pmg-root .primer small, #pmg-root .primer-return { font-size:.85rem; }
+    #pmg-root .primer details { margin-top:.8rem; }
+    #pmg-root .primer summary { cursor:pointer; width:fit-content; text-decoration:underline; text-underline-offset:3px; }
+    @media (max-width:700px) { #pmg-root .primer ol { grid-template-columns:1fr; gap:.45rem; } }
     #pmg-root .stage { display:grid; grid-template-columns:minmax(240px, .85fr) minmax(280px, 1.15fr); gap:1rem; align-items:start; }
     #pmg-root .pose-wrap { display:grid; gap:.5rem; }
     #pmg-root .pose { min-height:340px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; background:color-mix(in srgb, var(--muted) 50%, transparent); border-radius:12px; }
@@ -899,25 +917,53 @@ svg {
   <header class="mobility-header">
     <p class="mobility-kicker">Current movement library</p>
     <h1 class="mobility-title">Mobility routines</h1>
-    <p class="mobility-intro">Three canonical routines for pancake and hamstring range, ankle and squat mechanics, and controlled hip rotation.</p>
-    <p class="mobility-updated">Updated August 15, 2026 · Review hip and hamstring restrictions after the August 16 checkpoint</p>
+    <p class="mobility-intro">Choose a training routine for range and control, or use Everyday for gentle pelvic-floor relaxation on any day.</p>
+    <div class="session-entry" hidden><button class="btn btn-primary" data-start-session="routine" aria-haspopup="dialog" type="button">Start mobile session</button><span>One drill per screen, with the demo, dose and cues together.</span></div>
+    <p class="mobility-updated">The A, B and C drill doses and hip and hamstring limits are from the August plan.</p>
   </header>
   <h2 class="before-title">Before you start</h2>
   <section class="before-grid" aria-label="Mobility overview">
-    <div class="before-item"><span>Duration:</span> <strong>About 12–20 min</strong></div>
-    <div class="before-item"><span>Equipment:</span> <strong>Blocks, cushion, support and optional band</strong></div>
-    <div class="before-item"><span>Timing:</span> <strong>After lifting or separately, including at night</strong></div>
+    <div class="before-item"><span>Duration:</span> <strong id="routine-duration">About 12–20 min</strong></div>
+    <div class="before-item"><span>Equipment:</span> <strong id="routine-equipment">Blocks, cushion, support and optional band</strong></div>
+    <div class="before-item"><span>Timing:</span> <strong id="routine-timing">After lifting or separately, including at night</strong></div>
     <div class="before-item"><span>Stop if:</span> <strong>Joint pain, pinching or worse symptoms later</strong></div>
   </section>
-  <p class="status-row status-guidance" aria-label="Mobility guidance"><span class="status-chip required"><strong>Order:</strong> Complete the selected routine</span><span class="status-chip conditional"><strong>Adjust:</strong> Reduce range or effort as needed</span><span class="status-chip stop"><strong>Stop:</strong> Joint pain or pinching</span></p>
+  <p class="status-row status-guidance" aria-label="Mobility guidance"><span class="status-chip required"><strong>Order:</strong> <span id="routine-order">Complete the selected routine</span></span><span class="status-chip conditional"><strong>Adjust:</strong> Reduce range or effort as needed</span><span class="status-chip stop"><strong>Stop:</strong> Joint pain or pinching</span></p>
   <div class="days" role="group" aria-label="Choose mobility routine">
     <button class="btn btn-primary day" data-day="a" aria-pressed="true">Mobility A · Pancake + hamstrings</button>
     <button class="btn day" data-day="b" aria-pressed="false">Mobility B · Ankles + squat</button>
     <button class="btn day" data-day="c" aria-pressed="false">Mobility C · Hip rotation + control</button>
+    <button class="btn day" data-day="daily" aria-pressed="false">Everyday · Pelvic-floor relaxation</button>
   </div>
+  <section id="mobility-primer" class="primer" aria-labelledby="primer-title">
+    <p class="mobility-kicker">Start here · Mobility A, B &amp; C</p>
+    <h2 id="primer-title">Three-move opening round</h2>
+    <p>Do one easy round as part of your five-minute warm-up, then start your selected drill. If you switch drills in the same session, carry on from where you are. An easy “shh” on effort is optional.</p>
+    <ol>
+      <li><a data-primer-move="squat" href="movement-preview.html?move=squat">Deep squat pulses</a><p><strong>6–8 small pulses.</strong> Keep both heels down. Settle into a comfortable squat, lift your hips a few inches and lower again. Use a support if reaching the floor pulls you off balance.</p></li>
+      <li><a data-primer-move="swoop" href="movement-preview.html?move=swoop">Kneeling Hindu push-ups</a><p><strong>3–5 slow reps.</strong> Pad both knees, plant your palms and sit your hips back. Bend your elbows to glide your chest low and forward, press up gently, then send your hips back.</p></li>
+      <li><a data-primer-move="breath" href="movement-preview.html?move=breath">Half-kneeling core pulses</a><p><strong>3 breaths per side.</strong> Keep the front foot flat and the other knee padded. Let out a short, easy “shh,” feel your lower ribs draw in, then inhale and fully relax. Switch knees.</p></li>
+    </ol>
+    <p><a data-primer-move="squat" href="movement-preview.html?move=squat">Compare the animated demos</a></p>
+    <button class="btn session-inline" data-start-session="opening" aria-haspopup="dialog" type="button" hidden>Do the opening round in session</button>
+    <details><summary>About the video’s 3 × 30 and pelvic-floor cue</summary>
+      <p>The caption gives 3 sets of 30. The smaller doses above are an easy warm-up option. The clip uses quicker pulses, palms turned back during the squat and fists during the push-up. Choose a comfortable hand position and an easy breath. Skip the loaded squat if your ankle is still painful or unstable. Stop if any move causes joint pain, pinching or dizziness.</p>
+      <p>A pelvic-floor contraction cannot be seen in the clip. If pelvic-floor exercises are part of your plan, an optional cue is a gentle internal lift as you exhale, followed by full relaxation. Skip rapid squeezes if you cannot relax between them. Avoid practicing while urinating. If this causes pelvic pain, leave the squeeze out and ask a pelvic-health clinician. <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/kegel-exercises">Pelvic-floor guidance (NIDDK)</a>.</p>
+    </details>
+  </section>
+  <section id="daily-guide" class="primer" aria-labelledby="daily-title" hidden>
+    <p class="mobility-kicker">Everyday · Optional standalone routine</p>
+    <h2 id="daily-title">Pelvic-floor relaxation</h2>
+    <p>Settle into an easy stretch and breathe slowly into your belly. Let it soften on the inhale. No pelvic-floor squeeze, bouncing or breath-holding is needed.</p>
+    <p>Start with one hold in each position. Hold for <strong>30 seconds</strong>, switching sides for the first four stretches. The final supported squat is <strong>20 seconds</strong> and optional. The handout allows up to three holds each if comfortable.</p>
+    <p>Each demo eases into position, holds, then releases. The blue sock marks the stretching leg on one-sided moves. Use <strong>Restart</strong> when you’re ready, or tap <strong>Side</strong> to switch legs and reset the hold.</p>
+    <button class="btn session-inline" data-start-session="daily" aria-haspopup="dialog" type="button" hidden>Start everyday session</button>
+    <details><summary>Comfort and modifications</summary><p>Ease out if you feel pain or a hip pinch. A folded blanket can pad the knees. Skip the supported squat if your knees or ankles are sore or unstable. For persistent symptoms, ask a pelvic-health physiotherapist which positions suit you. <a href="https://www.plymouthhospitals.nhs.uk/display-pil/pil-pelvic-floor-relaxation-5338">More about relaxed breathing and pelvic stretches (NHS)</a>.</p></details>
+  </section>
   <div class="stage">
     <div class="pose-wrap">
       <div class="pose" aria-live="polite">
+        <span id="daily-clock" aria-hidden="true" hidden></span>
         <svg id="pose-svg" viewBox="0 0 400 330" role="img" aria-labelledby="pose-title pose-desc" focusable="false">
           <title id="pose-title">Exercise position</title><desc id="pose-desc">Animated instructional movement diagram</desc>
           <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--viz-series-1)"/></marker></defs>
@@ -938,19 +984,55 @@ svg {
       <div id="motion-controls" class="motion-controls" role="group" aria-label="Animation controls">
         <button id="motion-toggle" class="btn" type="button">Pause motion</button>
         <button id="motion-restart" class="btn" type="button">Restart</button>
+        <button data-demo-side class="btn" type="button" hidden>Side: right</button>
       </div>
     </div>
     <div>
       <div id="exercise-list" class="steps"></div>
       <section class="detail" aria-live="polite">
         <h3 id="name"></h3>
+        <button class="btn session-inline" data-start-session="drill" aria-haspopup="dialog" type="button" hidden>Open this drill in session</button>
         <p id="setup" class="setup"></p>
         <div class="cue"><span>Dose</span><span id="dose"></span><span>Key cue</span><span id="do"></span><span>Avoid</span><span id="avoid"></span></div>
         <div id="pain" class="warning"></div>
+        <p><a class="primer-return" id="routine-return" href="#mobility-primer">Back to the opening round</a></p>
       </section>
     </div>
   </div>
-  <div class="footer text-small"><strong>Weekly rhythm:</strong> Mobility A → rest/easy activity → Mobility B → rest/easy activity → Mobility C → rest. Repeat. Warm up for 5 min before every session. Progress range only when symptoms are unchanged later that day and the next morning.</div>
+  <div class="footer text-small" id="training-footer"><strong>Weekly rhythm:</strong> Mobility A → rest/easy activity → Mobility B → rest/easy activity → Mobility C → rest. Repeat. Warm up for 5 min before each A, B or C session. Progress range only when symptoms are unchanged later that day and the next morning.</div>
+  <div class="footer text-small" id="daily-footer" hidden><strong>Daily option:</strong> Use this on its own, including on rest days or in the evening. There is no need to complete Mobility A, B or C first.</div>
+  <dialog id="mobility-session" aria-labelledby="ms-title">
+    <div class="ms-shell">
+      <div class="ms-top">
+        <p class="ms-progress" id="ms-position"></p>
+        <label class="ms-jump">Jump to drill<select id="ms-picker" aria-label="Jump to a session exercise"></select></label>
+        <button type="button" id="ms-exit">Exit</button>
+      </div>
+      <h2 id="ms-title" tabindex="-1"></h2>
+      <div class="ms-visual">
+        <div id="ms-guide"></div>
+        <div id="ms-opener" hidden>
+          <canvas id="ms-studio" role="img" aria-describedby="ms-description"></canvas>
+          <canvas id="ms-ink" role="img" aria-describedby="ms-description" hidden></canvas>
+          <p id="ms-visual-status" hidden></p>
+        </div>
+      </div>
+      <div class="ms-tools" role="group" aria-label="Demo controls and safety notes">
+        <button type="button" id="ms-play">Pause</button><button type="button" id="ms-restart">Restart</button>
+        <button type="button" id="ms-side" data-demo-side hidden>Side: right</button>
+        <button type="button" id="ms-notes" aria-expanded="false" aria-controls="ms-safety">Safety notes</button>
+      </div>
+      <div class="ms-reading" role="region" aria-label="Exercise dose and instructions" tabindex="0">
+        <dl id="ms-dose"></dl>
+        <div id="ms-instructions"><p><strong>Setup:</strong> <span id="ms-description"></span></p><p><strong>Key cue:</strong> <span id="ms-cue"></span></p></div>
+        <div id="ms-safety" hidden><p><strong>Avoid:</strong> <span id="ms-avoid"></span></p><p id="ms-stop"></p></div>
+      </div>
+      <nav class="ms-footer" aria-label="Move through the session">
+        <button type="button" id="ms-prev">Previous</button><button type="button" id="ms-next">Next drill</button>
+      </nav>
+      <p id="ms-announcement" class="ms-sr" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </dialog>
   <script>
   false && (() => {
     const root = document.getElementById('pmg-root');
@@ -1024,7 +1106,10 @@ svg {
   })();
   </script>
   <script src="../js/three-r128.min.js"></script>
+  <script src="../js/mobility-everyday.js"></script>
+  <script src="../js/mobility-opening-studio.js"></script>
   <script src="../js/mobility-3d.js"></script>
+  <script src="../js/mobility-session.js"></script>
   <script>
   (() => {
     'use strict';
@@ -1048,7 +1133,15 @@ svg {
     const setup={rock:'Plant both hands. Stack one knee under its hip and extend the other leg straight out to the side.',hamstring:'Pad the rear knee. Extend the front leg with heel down and toes raised, then square the hips.',tilt:'Sit on a block in a comfortable straddle. Keep both kneecaps facing the ceiling and place your hands lightly on your thighs.',hinge:'Sit on one or two yoga blocks, a firm cushion, or folded blankets—high enough to tip the pelvis forward without rounding. Open to a comfortable straddle and place both hands on separate blocks in front.',lifts:'Sit on one or two yoga blocks, a firm cushion, or folded blankets if needed to stay tall. Open to a comfortable straddle, plant both hands behind you, and point both kneecaps upward.',ankle_glide:'Face a wall in a short split stance. Keep the working heel and tripod of the foot heavy.',calf_stretch:'Brace both hands on a wall. Step one foot back and keep that heel grounded.',squat_hold:'Hold a sturdy post at chest height. Set the feet comfortably wide and use a small heel lift if needed.',heel_squat:'Place both heels on a stable wedge. Stand tall with knees tracking over the middle toes.',cossack_move:'Take a wide stance and hold a sturdy support. Keep the long-leg heel grounded.',calf_tib:'Stand beside a support with feet parallel. Move slowly through the full comfortable ankle range.',supine_rotation:'Lie on your back with shoulders heavy and knees bent together. Brace gently.',external_iso:'Sit tall with knees bent and a band or your hands outside the knees. Keep the pelvis still.',internal_iso:'Sit tall with knees fixed apart and feet inside two stable blocks. Use only gentle effort on the left.',side_abduction:'Lie on your side with head supported, hips stacked, and the lower leg long.',band_bridge:'Lie on your back with feet planted and a loop band above the knees. Keep ribs quiet.',supported_cossack:'Hold a support in a wide stance. Use a deliberately shallow range on the left.',butterfly_lower:'Sit on blocks, bring soles together, and support yourself behind the hips. Add no external weight.'};
     const descriptions={rock:'An articulated mannequin keeps both hands planted as the hips travel backward over the kneeling leg. The opposite leg remains extended laterally and the spine stays long.',hamstring:'A side-view articulated mannequin hinges its long torso forward from the hip while the supported rear knee, extended front heel, and raised toes remain fixed.',tilt:'A seated articulated mannequin alternates between a small posterior pelvic roll and a forward pelvic tilt while both straddled legs remain still.',hinge:'A seated articulated mannequin keeps both straddled legs fixed and hinges its long torso forward from the hips toward two support blocks.',lifts:'A supported seated mannequin alternately lifts the left and right heel from a wide straddle without rocking the torso backward.',ankle_glide:'A side-view mannequin drives the front knee toward the wall while the working heel and foot stay planted.',calf_stretch:'A wall-supported mannequin alternates a straight and softly bent back knee while the back heel remains down.',squat_hold:'A front-view mannequin uses a post for balance and lowers its hips between the feet into a supported squat.',heel_squat:'A front-view mannequin descends over a heel wedge with both knees tracking outward and the torso controlled.',cossack_move:'A wide-stance mannequin shifts its pelvis over one bending knee while the opposite leg remains long.',calf_tib:'A side-view mannequin alternates a heel-down toe raise and a toe-down calf raise at the ankle.',supine_rotation:'A supine mannequin keeps its shoulders down while both bent knees travel together through a small side-to-side arc.',external_iso:'A seated mannequin remains visibly still while outward tension cues pulse against the band at the knees.',internal_iso:'A seated mannequin remains visibly still while gentle internal-rotation pressure cues pulse outward at the feet.',side_abduction:'A side-lying mannequin keeps the pelvis stacked while the upper leg lifts slightly behind the body.',band_bridge:'A supine mannequin raises the pelvis by extending the hips while maintaining light outward band tension.',supported_cossack:'A supported mannequin performs a deliberately shallow lateral shift with the opposite leg long.',butterfly_lower:'A seated mannequin keeps the feet together while both knees lower gently under their own weight.'};
     const params=new URLSearchParams(window.location.search),requestedDay=params.get('mobility');
-    let day=['a','b','c'].includes(requestedDay)?requestedDay:'a';
+    const everyday=window.EverydayMobility, dailyClock=root.querySelector('#daily-clock');
+    data.daily=everyday.drills.map(d=>{
+      setup[d.id]=d.setup;descriptions[d.id]=d.desc;
+      return [d.name,'1–3 × '+d.seconds+' sec'+(d.each?' per side':''),d.id,d.cue,d.avoid];
+    });
+    setup.bridge='For bridges, lie on your back with knees bent and feet flat. For side planks, turn onto one side with your elbow under your shoulder. The demo shows the bridge.';
+    descriptions.bridge='The mannequin raises the hips for the glute bridge while the feet and shoulders stay grounded. Side planks are the second exercise in this pairing.';
+    let explicitDrill=params.has('exercise'),suspendGuide=false,lastDailyFrame='';
+    let day=Object.hasOwn(data,requestedDay)?requestedDay:'a';
     const requestedExercise=Number.parseInt(params.get('exercise')||'1',10);
     let selected=Number.isFinite(requestedExercise)?Math.min(data[day].length-1,Math.max(0,requestedExercise-1)):0,phase=0,playing=!reduced.matches,lastTime=null,activeKind='';
     const P=(x,y)=>({x,y}), mix=(a,b,t)=>P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t), smooth=t=>t*t*(3-2*t);
@@ -1077,10 +1170,11 @@ svg {
       return `<path class="support" d="M32 276H368"/><text class="motion-note" x="22" y="26">${meta[0]}</text><text class="motion-sub" x="22" y="45">${meta[1]}</text>${meta[2]}${labels}${straddleFigure(a,kind,'ghost')}${straddleFigure(b,kind,'ghost')}<g id="active-figure">${straddleFigure(a,kind)}</g>`;
     }
     function movementScene(kind){
+      if(everyday.byKind[kind])return '<g id="active-figure"></g>';
       if(customKinds.includes(kind))return customScene(kind);
       if(['tilt','hinge','lifts'].includes(kind))return straddleScene(kind);
       const rock=kind==='rock',a=rock?rockState(0):hamState(0),b=rock?rockState(1):hamState(1),note=rock?'Hands planted · knee under hip · other leg lateral':'Rear knee padded · front heel down · toes raised',sub=rock?'Hips travel back while the spine stays long':'Hinge forward from the hip without rounding',arrow=rock?'<path class="guide" d="M225 195Q195 214 165 218"/><text class="motion-sub" x="183" y="238">hips back</text>':'<path class="guide" d="M225 92Q269 110 286 154"/><text class="motion-sub" x="281" y="102">hinge</text>',pad=rock?'':'<rect x="111" y="268" width="48" height="9" rx="4" fill="var(--viz-series-1)" opacity=".35"/>';return `<path class="support" d="M32 276H368"/>${pad}<text class="motion-note" x="22" y="26">${note}</text><text class="motion-sub" x="22" y="45">${sub}</text>${arrow}<text class="position-label" x="25" y="308">START</text><text class="position-label" x="326" y="308">END</text>${figure(a,kind,'ghost')}${figure(b,kind,'ghost')}<g id="active-figure">${figure(a,kind)}</g>`}
-    const customKinds=['ankle_glide','calf_stretch','squat_hold','heel_squat','cossack_move','calf_tib','supine_rotation','external_iso','internal_iso','side_abduction','band_bridge','supported_cossack','butterfly_lower'];
+    const customKinds=['ankle_glide','calf_stretch','squat_hold','heel_squat','cossack_move','calf_tib','supine_rotation','external_iso','internal_iso','side_abduction','bridge','band_bridge','supported_cossack','butterfly_lower'];
     function customState(kind,t,raw=t){
       const q=(a,b)=>mix(a,b,t);
       if(kind==='ankle_glide')return{head:P(160,70),shoulder:P(174,102),hip:P(198,166),le:P(245,125),lh:P(324,132),re:P(247,143),rh:P(324,151),lk:q(P(246,222),P(292,220)),lf:P(292,270),rk:P(135,225),rf:P(91,270)};
@@ -1092,7 +1186,7 @@ svg {
       if(kind==='external_iso')return{head:P(200,68),shoulder:P(200,104),hip:P(200,171),le:P(164,141),lh:P(146,203),re:P(236,141),rh:P(254,203),lk:P(137,218),lf:P(174,270),rk:P(263,218),rf:P(226,270)};
       if(kind==='internal_iso')return{head:P(200,68),shoulder:P(200,104),hip:P(200,171),le:P(168,142),lh:P(151,200),re:P(232,142),rh:P(249,200),lk:P(132,215),lf:P(174,269),rk:P(268,215),rf:P(226,269)};
       if(kind==='side_abduction')return{head:P(80,206),shoulder:P(112,211),hip:P(196,220),le:P(132,242),lh:P(104,267),re:P(142,228),rh:P(122,264),lk:P(267,232),lf:P(343,250),rk:q(P(263,217),P(262,182)),rf:q(P(342,215),P(338,143))};
-      if(kind==='band_bridge')return{head:P(75,224),shoulder:P(111,225),hip:q(P(190,232),P(197,174)),le:P(122,249),lh:P(92,269),re:P(148,246),rh:P(130,270),lk:P(267,217),lf:P(310,270),rk:P(247,224),rf:P(280,270)};
+      if(kind==='bridge'||kind==='band_bridge')return{head:P(75,224),shoulder:P(111,225),hip:q(P(190,232),P(197,174)),le:P(122,249),lh:P(92,269),re:P(148,246),rh:P(130,270),lk:P(267,217),lf:P(310,270),rk:P(247,224),rf:P(280,270)};
       return{head:P(200,68),shoulder:P(200,104),hip:P(200,178),le:P(167,142),lh:P(145,224),re:P(233,142),rh:P(255,224),lk:q(P(151,214),P(135,244)),lf:P(194,270),rk:q(P(249,214),P(265,244)),rf:P(206,270)};
     }
     function customFigure(s,kind,ghost='',pulse=0){
@@ -1113,15 +1207,20 @@ svg {
       internal_iso:['Knees fixed · left side only 20–30%','Build pain-free inward-rotation tension','<path class="support" d="M48 276H352"/>'],
       side_abduction:['Hips stacked · lower leg stays long','Lift the top leg slightly behind you','<path class="support" d="M35 278H365"/><path class="guide" d="M291 205Q312 175 329 151"/>'],
       band_bridge:['Shoulders and feet stay grounded','Lift hips; keep light band tension','<path class="support" d="M35 278H365"/><path class="guide" d="M191 224V174"/>'],
+      bridge:['Shoulders and feet stay grounded','Lift the hips for the bridge','<path class="support" d="M35 278H365"/><path class="guide" d="M191 224V174"/>'],
       supported_cossack:['Use support · left range stays shallow','Shift laterally without forcing depth','<path class="support" d="M32 276H368M72 75V276"/><path class="guide" d="M205 194Q177 207 148 216"/>'],
       butterfly_lower:['Soles together · no added weight','Let gravity lower both knees gently','<path class="support" d="M48 276H352"/><path class="guide" d="M145 213V248M255 213V248"/>']
     };
     function customScene(kind){const m=customMeta[kind],a=customState(kind,0,0),b=customState(kind,1,.5),iso=kind.endsWith('_iso'),ghosts=iso?'':customFigure(a,kind,'ghost')+customFigure(b,kind,'ghost'),positions=iso?'':'<text class="position-label" x="25" y="312">START</text><text class="position-label" x="326" y="312">END</text>';return `${m[2]}<text class="motion-note" x="22" y="26">${m[0]}</text><text class="motion-sub" x="22" y="45">${m[1]}</text>${positions}${ghosts}<g id="active-figure">${customFigure(a,kind,'',0)}</g>`;}
     function drawMotion(){
       if(!activeKind)return;
-      const t=smooth(phase<.5?phase*2:(1-phase)*2),target=root.querySelector('#active-figure');
-      if(window.Mobility3D?.available&&window.Mobility3D.supports?.(activeKind))window.Mobility3D.setPhase(activeKind,t,phase);
-      if(activeKind==='rock')target.innerHTML=figure(rockState(t),activeKind);
+      const state=everyday.byKind[activeKind]?everyday.timing(activeKind,phase):null;
+      const t=state?state.amount:smooth(phase<.5?phase*2:(1-phase)*2),target=root.querySelector('#active-figure');
+      if(state&&dailyClock.textContent!==state.label)dailyClock.textContent=state.label;
+      if(state){const stamp=activeKind+':'+t+':'+everyday.side;if(stamp===lastDailyFrame)return;lastDailyFrame=stamp;}
+      if(window.Mobility3D?.available&&window.Mobility3D.supports?.(activeKind)){window.Mobility3D.setPhase(activeKind,t,phase);return;}
+      if(state){if(target.dataset.pose!==String(t)+everyday.side){target.innerHTML=everyday.svg(activeKind,t);target.dataset.pose=String(t)+everyday.side;}}
+      else if(activeKind==='rock')target.innerHTML=figure(rockState(t),activeKind);
       else if(activeKind==='hamstring')target.innerHTML=figure(hamState(t),activeKind);
       else if(activeKind==='lifts'){const wave=Math.sin(phase*Math.PI*2),left=smooth(Math.max(0,wave)),right=smooth(Math.max(0,-wave));target.innerHTML=straddleFigure(straddleState(activeKind,0,left,right),activeKind)}
       else if(customKinds.includes(activeKind)){const pulse=(1+Math.sin(phase*Math.PI*4))/2;target.innerHTML=customFigure(customState(activeKind,t,phase),activeKind,'',pulse)}
@@ -1130,21 +1229,45 @@ svg {
     function labels(){toggle.textContent=playing?'Pause motion':'Play motion'}
     function syncUrl(){const url=new URL(window.location.href);url.searchParams.set('mobility',day);url.searchParams.set('exercise',String(selected+1));window.history.replaceState(null,'',url)}
     function syncDayButtons(){root.querySelectorAll('.day').forEach(x=>{const on=x.dataset.day===day;x.setAttribute('aria-pressed',on?'true':'false');x.className='btn day'+(on?' btn-primary':'')})}
+    const trainingFacts=['routine-duration','routine-equipment','routine-timing'].map(id=>{const el=document.getElementById(id);return [el,el.textContent];});
+    const dailyFacts=['About 6 min of holds for one round, plus transitions','Mat or carpet; cushion or folded blanket optional','Daily if comfortable, including rest days or evenings'];
+    function sideLabels(){
+      const entry=everyday.byKind[activeKind];
+      root.querySelectorAll('[data-demo-side]').forEach(b=>{b.hidden=!entry?.each;b.textContent='Side: '+everyday.side;b.setAttribute('aria-label','Showing '+everyday.side+' side. Switch demonstration side.');});
+    }
     function render(){
       list.innerHTML='';
-      data[day].forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.className='btn exercise'+(i===selected?' btn-primary':'');b.textContent=(i+1)+'. '+e[0];b.setAttribute('aria-pressed',i===selected?'true':'false');b.onclick=()=>{selected=i;syncUrl();render()};list.appendChild(b)});
+      lastDailyFrame='';
+      const daily=day==='daily';
+      root.querySelector('#routine-order').textContent=daily?'Choose comfortable holds; the squat is optional':'Complete the selected routine';
+      trainingFacts.forEach(([el,normal],i)=>el.textContent=daily?dailyFacts[i]:normal);
+      root.querySelector('#daily-guide').hidden=!daily;root.querySelector('#mobility-primer').hidden=daily;
+      root.querySelector('#daily-footer').hidden=!daily;root.querySelector('#training-footer').hidden=daily;
+      const back=root.querySelector('#routine-return');back.href=daily?'#daily-guide':'#mobility-primer';back.textContent=daily?'Back to the everyday routine':'Back to the opening round';
+      root.querySelectorAll('[data-primer-move]').forEach(link=>{link.href='movement-preview.html?move='+link.dataset.primerMove+'&mobility='+day+'&exercise='+(selected+1)});
+      data[day].forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.className='btn exercise'+(i===selected?' btn-primary':'');b.textContent=(i+1)+'. '+e[0];b.setAttribute('aria-pressed',i===selected?'true':'false');b.onclick=()=>{explicitDrill=true;selected=i;syncUrl();render()};list.appendChild(b)});
       const e=data[day][selected],pose=root.querySelector('.pose'),svg=root.querySelector('#pose-svg');
       root.querySelector('#name').textContent=e[0];root.querySelector('#dose').textContent=e[1];root.querySelector('#do').textContent=e[3];root.querySelector('#avoid').textContent=e[4];root.querySelector('#setup').textContent='Setup: '+(setup[e[2]]||e[3]);root.querySelector('#pose-title').textContent=e[0]+' demonstration';root.querySelector('#pose-desc').textContent=descriptions[e[2]]||'A simplified exercise setup diagram with a directional cue.';
-      activeKind=['rock','hamstring','tilt','hinge','lifts','bridge',...customKinds].includes(e[2])?e[2]:'';
+      activeKind=(daily||['rock','hamstring','tilt','hinge','lifts','bridge',...customKinds].includes(e[2]))?e[2]:'';
+      dailyClock.hidden=!daily;sideLabels();
       const use3d=window.Mobility3D?.available&&window.Mobility3D.supports?.(activeKind);
       svg.hidden=use3d;svg.style.display=use3d?'none':'';root.querySelector('#pose-3d').hidden=!use3d;pose.classList.toggle('has-3d',use3d);
       if(use3d)window.Mobility3D.show(activeKind);else window.Mobility3D?.hide();
-      controls.hidden=!activeKind;phase=0;lastTime=null;playing=activeKind?!reduced.matches:false;labels();drawing.innerHTML=activeKind?movementScene(activeKind):staticPoses[e[2]];if(activeKind)drawMotion();root.querySelector('#pain').textContent=day==='c'?'Stop if: deep hip pain, pinching, catching, clicking, or instability.':'Stop if: joint pain or symptoms that are worse later that day or the next morning.';
+      controls.hidden=!activeKind;phase=daily&&reduced.matches?2/everyday.duration(activeKind):0;lastTime=null;playing=activeKind?!reduced.matches:false;labels();drawing.innerHTML=activeKind?movementScene(activeKind):staticPoses[e[2]];if(activeKind)drawMotion();root.querySelector('#pain').textContent=daily?everyday.stop:day==='c'?'Stop if: deep hip pain, pinching, catching, clicking, or instability.':'Stop if: joint pain or symptoms that are worse later that day or the next morning.';
     }
-    function frame(time){if(activeKind&&playing){if(lastTime!==null)phase=(phase+(time-lastTime)/4200)%1;lastTime=time;drawMotion()}else lastTime=null;requestAnimationFrame(frame)}
+    function frame(time){if(activeKind&&playing&&!suspendGuide&&!document.hidden){const ms=day==='daily'?everyday.duration(activeKind)*1000:4200;if(lastTime!==null)phase=(phase+(time-lastTime)/ms)%1;lastTime=time;drawMotion()}else lastTime=null;requestAnimationFrame(frame)}
+    root.querySelectorAll('[data-demo-side]').forEach(b=>b.addEventListener('click',()=>{if(!everyday.byKind[activeKind]?.each)return;everyday.switchSide();phase=playing?0:2/everyday.duration(activeKind);lastTime=null;sideLabels();window.Mobility3D?.refresh?.();drawMotion();}));
     toggle.onclick=()=>{playing=!playing;lastTime=null;labels()};restart.onclick=()=>{phase=0;lastTime=null;drawMotion()};reduced.addEventListener?.('change',e=>{if(e.matches){playing=false;labels()}});
-    root.querySelectorAll('.day').forEach(b=>b.onclick=()=>{day=b.dataset.day;selected=0;syncDayButtons();syncUrl();render()});
+    root.querySelectorAll('.day').forEach(b=>b.onclick=()=>{explicitDrill=false;day=b.dataset.day;selected=0;syncDayButtons();syncUrl();render()});
     syncDayButtons();render();requestAnimationFrame(frame);
+    window.MobilitySession?.init({
+      root,data,setup,reduced,selection:()=>({day,index:selected,explicit:explicitDrill}),
+      select(d,i){day=d;selected=i;explicitDrill=true;syncDayButtons();render();},
+      isPlaying:()=>playing,
+      play(on){playing=Boolean(on&&activeKind);lastTime=null;labels();},
+      restart(){phase=0;lastTime=null;drawMotion();},
+      suspend(on){suspendGuide=on;lastTime=null;}
+    });
   })();
   </script>
 </div>

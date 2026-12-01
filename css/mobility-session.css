@@ -1,0 +1,63 @@
+/* The library stays a reading page. Only the opt-in session occupies the viewport. */
+#pmg-root .session-entry{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:1rem 0}
+#pmg-root .session-entry span{font-size:.9rem;color:var(--muted-foreground)}
+#pmg-root [data-start-session]{padding:.5rem .9rem;font-size:1rem;white-space:normal}
+#pmg-root .session-inline{margin:.5rem 0}
+#pmg-root .session-entry[hidden],#pmg-root [data-start-session][hidden],#mobility-session:not([open]),#mobility-session [hidden]{display:none!important}
+html.ms-open,html.ms-open body{overflow:hidden;overscroll-behavior:none}
+#mobility-session{position:fixed;inset:0;margin:auto;padding:0;overflow:hidden;box-sizing:border-box;width:min(100%,33rem);max-width:100%;
+  height:min(100vh,55rem);height:min(100dvh,55rem);max-height:100%;border:1px solid var(--border);border-radius:16px;
+  background:var(--background,#fafaf7);color:var(--foreground,#1c211f);font:400 1rem/1.36 var(--font-sans,system-ui,sans-serif)}
+#mobility-session::backdrop{background:rgba(15,21,21,.62)}
+#mobility-session .ms-shell{width:100%;height:100%;display:flex;flex-direction:column;gap:.55rem;
+  padding:max(.7rem,env(safe-area-inset-top)) max(.9rem,env(safe-area-inset-right)) max(.75rem,env(safe-area-inset-bottom)) max(.9rem,env(safe-area-inset-left))}
+#mobility-session .ms-top,#mobility-session .ms-tools,#mobility-session .ms-footer{display:flex;align-items:center;gap:.45rem;flex:none}
+#mobility-session button,#mobility-session .ms-jump{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.35rem .7rem;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--foreground);
+  font:550 .9rem/1.22 var(--font-sans,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}
+#mobility-session button:disabled{opacity:.45;cursor:default}
+#mobility-session :focus-visible,#pmg-root [data-start-session]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#mobility-session #ms-title:focus{outline:0}
+#mobility-session .ms-progress{margin:0 auto 0 0;color:var(--muted-foreground);font:600 .8rem/1.35 var(--font-mono,monospace)}
+#mobility-session .ms-jump{position:relative;gap:.45rem}
+#mobility-session .ms-jump:after{content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#mobility-session .ms-jump:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+#mobility-session .ms-jump select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#mobility-session #ms-exit{min-width:46px}
+#mobility-session #ms-title{flex:none;margin:0;font:400 clamp(1.4rem,4.8vw,1.85rem)/1.14 Georgia,serif;letter-spacing:-.025em}
+#mobility-session .ms-visual{flex:1 1 0;position:relative;min-width:0;min-height:clamp(132px,22dvh,184px);
+  overflow:hidden;isolation:isolate;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+#mobility-session #ms-guide,#mobility-session #ms-opener{position:absolute;inset:0}
+#pmg-root #ms-guide .pose,#pmg-root #ms-guide .pose-3d,#pmg-root #ms-guide .m3d-main-frame,#pmg-root #ms-guide .m3d-main-frame canvas{
+  display:block;width:100%;height:100%;min-height:0;max-width:none;padding:0;margin:0;border:0;border-radius:0}
+#pmg-root #ms-guide .m3d-positions,#pmg-root #ms-guide .pilot-badge,#pmg-root #ms-guide .m3d-motion-cue{display:none}
+#pmg-root #ms-guide #pose-svg{display:block;width:100%;height:100%;max-width:100%}
+#mobility-session #ms-opener{background:linear-gradient(#e8eee6,#cbd6c8)}
+#mobility-session #ms-opener canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important}
+#mobility-session #ms-ink{background:#f3ecdd}
+#mobility-session #ms-visual-status{position:absolute;inset:0;display:grid;place-content:center;padding:1rem;color:#213d32;text-align:center}
+#mobility-session .ms-tools button{background:transparent}
+#mobility-session #ms-notes{margin-left:auto}
+#mobility-session [aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}
+#mobility-session .ms-reading{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:.4rem;padding:1px .12rem 1px 0}
+#mobility-session #ms-dose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem;margin:0 0 .55rem;padding:0 0 .55rem;border-bottom:1px solid var(--border)}
+#mobility-session #ms-dose div+div{border-left:1px solid var(--border);padding-left:.8rem}
+#mobility-session #ms-dose dt{font-size:.875rem;color:var(--muted-foreground)}
+#mobility-session #ms-dose dd{font-size:1.1rem;font-weight:650;line-height:1.25;margin:0;overflow-wrap:anywhere}
+#mobility-session .ms-reading p{margin:0;line-height:1.36}
+#mobility-session .ms-reading p+p{margin-top:.4rem}
+#mobility-session .ms-reading strong{font-weight:650}
+#mobility-session .ms-footer{padding-top:.45rem;border-top:1px solid var(--border)}
+#mobility-session .ms-footer button{flex:1;min-height:46px}
+#mobility-session #ms-next{background:var(--foreground);color:var(--background);border-color:transparent}
+#mobility-session .ms-sr{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+@media(max-width:600px){#mobility-session{width:100%;border:0;border-radius:0}}
+@media(max-height:740px){#mobility-session .ms-shell{gap:.34rem}#mobility-session #ms-dose{margin-bottom:.4rem;padding-bottom:.35rem}}
+@media(orientation:landscape) and (max-height:540px){
+  #mobility-session{width:100%;border:0;border-radius:0}
+  #mobility-session .ms-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+    grid-template-areas:"top top" "visual heading" "visual reading" "tools footer";gap:.35rem .85rem}
+  #mobility-session .ms-top{grid-area:top}#mobility-session #ms-title{grid-area:heading}
+  #mobility-session .ms-visual{grid-area:visual;min-height:0}#mobility-session .ms-reading{grid-area:reading}
+  #mobility-session .ms-tools{grid-area:tools}#mobility-session .ms-footer{grid-area:footer;border:0;padding:0}
+}

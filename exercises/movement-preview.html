@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two animated ways to learn the three-move mobility opening round.">
+  <title>Opening round · Movement studies — Ravi Bhandia</title>
+  <link rel="stylesheet" href="../css/movement-preview.css">
+  <script defer src="../js/three-r128.min.js"></script>
+  <script defer src="../js/vendor/zdog-1.1.3.min.js"></script>
+  <script defer src="../js/mobility-3d.js"></script>
+  <script defer src="../js/mobility-opening-poses.js"></script>
+  <script defer src="../js/mobility-opening-studio.js"></script>
+  <script defer src="../js/mobility-opening-ink.js"></script>
+  <script defer src="../js/mobility-opening-player.js"></script>
+</head>
+<body>
+  <main id="movement-preview">
+    <a class="back" id="return-link" href="stretching.html#mobility-primer">Back to my mobility drill</a>
+    <header>
+      <p class="eyebrow">Movement studies / Opening round</p>
+      <h1>One move, two views.</h1>
+      <p class="lede">Compare a shaded mannequin with a flat movement illustration. Both follow the same rep at teaching speed, so you can pause and see which joints move.</p>
+    </header>
+    <div class="picker" role="group" aria-label="Choose a movement">
+      <button type="button" data-move="squat" aria-pressed="true"><span>01</span> Deep squat pulses</button>
+      <button type="button" data-move="swoop" aria-pressed="false"><span>02</span> Kneeling Hindu push-ups</button>
+      <button type="button" data-move="breath" aria-pressed="false"><span>03</span> Half-kneeling core pulses</button>
+    </div>
+    <section aria-labelledby="move-name">
+      <div class="move-heading"><h2 id="move-name">Deep squat pulses</h2><span id="phase" aria-hidden="true">Settle</span></div>
+      <p class="watch" id="watch">Watch the hips rise and lower while the heels stay on the floor.</p>
+      <div class="pair">
+        <figure><div class="stage studio"><canvas id="studio" role="img" aria-label="Shaded mannequin performing deep squat pulses" aria-describedby="setup"></canvas><p class="fallback" hidden>3D rendering is unavailable on this device. The illustration uses ordinary 2D graphics.</p></div>
+          <figcaption><b>Shaded mannequin</b><span>Three.js</span></figcaption></figure>
+        <figure><div class="stage ink"><canvas id="ink" role="img" aria-label="Flat illustration of deep squat pulses" aria-describedby="setup"></canvas><p class="fallback" hidden>The illustration is unavailable. Read the setup and movement cue below.</p></div>
+          <figcaption><b>Flat illustration</b><span>Zdog</span></figcaption></figure>
+      </div>
+      <div class="controls" role="group" aria-label="Shared demo controls">
+        <button type="button" id="play">Play</button><button type="button" id="restart">Restart</button>
+        <label class="scrub" for="timeline">Rep <input id="timeline" type="range" min="0" max="100" value="0" step="1" aria-valuetext="Start"></label>
+        <label for="angle">View <select id="angle"><option value="quarter">Three-quarter</option><option value="side">Side</option></select></label>
+      </div>
+      <div class="closer"><div><p class="eyebrow">How to do it</p><p id="setup">Keep both heels down and work in a comfortable range.</p></div>
+        <div><p class="eyebrow">Freeze a position</p><div class="stills" id="stills"></div></div></div>
+      <details id="reference"><summary>Compare with the current site mannequin</summary>
+        <figure><div class="stage studio"><canvas id="reference-canvas" role="img" aria-label="Existing site mannequin performing the selected movement" aria-describedby="setup"></canvas><p class="fallback" hidden>3D rendering is unavailable on this device.</p></div>
+          <figcaption><b>Current mannequin</b><span>Reference / Three.js</span></figcaption></figure>
+      </details>
+    </section>
+    <noscript><p>The interactive studies require JavaScript. <a href="stretching.html#mobility-primer">Read all three setups and doses.</a></p></noscript>
+  </main>
+</body>
+</html>

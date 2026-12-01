@@ -3,9 +3,11 @@
 
   const THREE = window.THREE;
   const host = document.getElementById('pose-3d');
+  const comparison = document.getElementById('movement-preview');
+  const everyday=window.EverydayMobility;
   const fallback = { available: false, supports() { return false; }, show() {}, hide() {}, setPhase() {} };
 
-  if (!THREE || !host) {
+  if (!THREE || (!host && !comparison)) {
     window.Mobility3D = fallback;
     return;
   }
@@ -63,6 +65,7 @@
     butterfly_lower: 'Knees lower gently under their own weight'
   };
 
+  for(const d of everyday?.drills||[]){supportedKinds.push(d.id);titles[d.id]=d.name;cues[d.id]='Ease into position and breathe normally';}
   const manualPoses = {
     rock: {
       start: {
@@ -196,6 +199,9 @@
   }
 
   function poseAt(kind, amount, raw = amount) {
+    if(everyday?.byKind[kind]){
+      return Object.fromEntries(Object.entries(everyday.pose(kind,amount)).map(([joint,xyz])=>[joint,new THREE.Vector3(...xyz)]));
+    }
     if (manualPoses[kind]) return interpolateManual(kind, amount);
     if (kind === 'supine_rotation') return supineRotationPose(raw);
     const state = ['tilt','hinge','lifts'].includes(kind) ? straddleState(kind, amount, raw) : customState(kind, amount, raw);
@@ -287,8 +293,9 @@
   function hideSupports(view) { ['pad','wall','post','seat','blockL','blockR','wedgeL','wedgeR','band'].forEach(key => { view[key].visible = false; }); }
 
   function configureView(view, kind) {
-    if (view.kind === kind) return;
-    view.kind = kind;
+    const angleKey=kind+(everyday?.byKind[kind]?.each?everyday.side:'');
+    if (view.angleKey === angleKey) return;
+    view.angleKey=angleKey;view.kind = kind;
     hideSupports(view);
     view.arrow.visible = true;
     view.camera.position.set(0.2, 2.35, 6.2);
@@ -298,7 +305,9 @@
     view.arrow.setDirection(new THREE.Vector3(0.8, -0.55, 0).normalize());
     view.arrow.setLength(0.78, 0.18, 0.10);
 
-    if (kind === 'rock') {
+    if (everyday?.byKind[kind]) {
+      const {eye,target}=everyday.camera(kind);view.camera.position.set(...eye);view.target.set(...target);view.arrow.visible=false;
+    } else if (kind === 'rock') {
       view.camera.position.set(3.9, 2.75, 5.1); view.target.set(0, 0.88, 0.18); view.viewSize = 2.25;
       view.arrow.position.set(0, 1.62, 0.12); view.arrow.setDirection(new THREE.Vector3(0, -0.16, -1).normalize()); view.arrow.setLength(0.92, 0.20, 0.12);
     } else if (kind === 'hamstring') {
@@ -330,18 +339,81 @@
     view.camera.lookAt(view.target);
   }
 
+  // Fit the whole rep, rather than chasing a joint on each frame as it moves.
+  function sessionBounds(view) {
+    const key=view.kind+(everyday?.byKind[view.kind]?.each?everyday.side:'');
+    if(view.sessionFit?.key===key)return view.sessionFit;
+    view.camera.updateMatrixWorld(true);
+    const inv=view.camera.matrixWorldInverse, v=new THREE.Vector3();
+    let left=Infinity,right=-Infinity,top=-Infinity,bottom=Infinity;
+    function include(point,r=0) {
+      v.copy(point).applyMatrix4(inv);left=Math.min(left,v.x-r);right=Math.max(right,v.x+r);
+      bottom=Math.min(bottom,v.y-r);top=Math.max(top,v.y+r);
+    }
+    for(let i=0;i<=12;i++){
+      const raw=i/12,u=raw<=.5?2*raw:2*(1-raw);
+      Object.entries(poseAt(view.kind,u*u*(3-2*u),raw)).forEach(([key,p])=>{if(p.isVector3)include(p,key==='head'?.3:key==='pelvis'?.36:.16);});
+    }
+    for(const key of ['wall','post','pad','seat','blockL','blockR','wedgeL','wedgeR','band']){
+      const item=view[key];if(!item.visible)continue;
+      const b=new THREE.Box3().setFromObject(item);
+      for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])include(new THREE.Vector3(x,y,z));
+    }
+    if(view.arrow.visible){
+      include(view.arrow.position,.1);include(view.arrow.cone.position.clone().applyQuaternion(view.arrow.quaternion).add(view.arrow.position),.15);
+    }
+    return view.sessionFit={key,x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:top-bottom};
+  }
+
   function resizeView(view) {
     const rect = view.canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width)); const height = Math.max(1, Math.round(rect.height));
     const ratio = Math.min(window.devicePixelRatio || 1, 2); const targetWidth = Math.round(width * ratio); const targetHeight = Math.round(height * ratio);
     if (view.canvas.width !== targetWidth || view.canvas.height !== targetHeight) view.renderer.setSize(width, height, false);
     const aspect = width / height;
-    view.camera.left = -view.viewSize * aspect; view.camera.right = view.viewSize * aspect; view.camera.top = view.viewSize; view.camera.bottom = -view.viewSize; view.camera.updateProjectionMatrix();
+    let x=0,y=0,h=view.viewSize;
+    if(everyday?.byKind[view.kind]||(view.canvas.id==='m3d-main'&&document.documentElement.classList.contains('ms-open'))){
+      const f=sessionBounds(view);x=f.x;y=f.y;h=Math.max(f.height,f.width/aspect)*.55;
+    }
+    view.camera.left=x-h*aspect;view.camera.right=x+h*aspect;view.camera.top=y+h;view.camera.bottom=y-h;view.camera.updateProjectionMatrix();
   }
 
+  const groundForDaily=new THREE.MeshBasicMaterial({color:new THREE.Color(0xe1e6dd).convertSRGBToLinear()});
+  const matForDaily=new THREE.MeshBasicMaterial({color:new THREE.Color(0xacbdaf).convertSRGBToLinear()});
+  const matGeometry=new THREE.BoxGeometry(3.52,.030,2.26);
+  const sockMat=new THREE.MeshStandardMaterial({color:new THREE.Color(0x287591).convertSRGBToLinear(),roughness:.9});
+  const cuffGeometry=new THREE.CylinderGeometry(.066,.073,1,16);
+  const skyForDaily=new THREE.Color(0xe3eae2);
   function renderView(view, kind, amount, raw) {
     configureView(view, kind);
-    updateRig(view.rig, poseAt(kind, amount, raw));
+    const p=poseAt(kind,amount,raw),useStudio=Boolean(everyday?.byKind[kind]&&window.OpeningStudio?.character);
+    if(useStudio&&!view.dailyRig){
+      view.dailyRig=OpeningStudio.character.create(view.scene);view.dailyShadow=OpeningStudio.groundShadow(view.scene);
+      view.bareFoot=view.dailyRig.sides.R.foot.material;view.bareHeel=view.dailyRig.sides.R.heel.material;
+      view.dailyCuff=new THREE.Mesh(cuffGeometry,sockMat);view.dailyRig.group.add(view.dailyCuff);
+      view.dailyMat=new THREE.Mesh(matGeometry,matForDaily);view.dailyMat.position.y=-.014;view.scene.add(view.dailyMat);
+      view.dailyContacts=Array.from({length:5},()=>{const c=view.dailyShadow.clone();view.scene.add(c);return c;});
+      view.trainingFloor=view.floor.material;
+    }
+    if(view.dailyRig){
+      view.dailyRig.group.visible=useStudio;view.rig.group.visible=!useStudio;view.dailyShadow.visible=useStudio;
+      view.dailyMat.visible=useStudio;view.dailyContacts.forEach(c=>c.visible=false);
+      view.floor.material=useStudio?groundForDaily:view.trainingFloor;view.floor.position.y=useStudio?-.033:0;view.scene.background=useStudio?skyForDaily:null;
+    }
+    if(useStudio){
+      p.kind=kind;p.breath=0;p.headAngle=kind==='daily_child'?1.80:kind==='daily_frog'?.40:-Math.PI/2;
+      const marked=everyday.byKind[kind].each?(everyday.side==='right'?'R':'L'):null;
+      view.dailyCuff.visible=Boolean(marked);
+      for(const k of ['L','R']){
+        const limb=view.dailyRig.sides[k];limb.foot.material=k===marked?sockMat:view.bareFoot;limb.heel.material=k===marked?sockMat:view.bareHeel;
+        if(k===marked){const ankle=p['ankle'+k],calf=p['knee'+k].clone().lerp(ankle,.84);placeSegment(view.dailyCuff,ankle,calf,1,1);}
+      }
+      const shadow=view.dailyShadow;shadow.scale.set(kind==='daily_frog'?1.65:3.25,1.55,1);
+      const contacts=kind==='daily_child'?[p.head,p.kneeL,p.kneeR,p.wristL,p.wristR]:
+        kind==='daily_frog'?[p.pelvis,p.ankleL,p.ankleR,p.wristL,p.wristR]:[p.head,p.shoulder,p.pelvis,p.ankleL,p.ankleR];
+      contacts.forEach((j,i)=>{const c=view.dailyContacts[i];c.visible=j.y<.38;c.position.set(j.x,.012,j.z);c.scale.set(.50,i===1||i===2?.66:.36,1);});
+      OpeningStudio.character.update(view.dailyRig,p);
+    }else updateRig(view.rig,p);
     if (kind.endsWith('_iso')) {
       const pulse = .48 + .14 * (1 + Math.sin(raw * Math.PI * 4)) / 2;
       view.arrow.setLength(pulse, .14, .08);
@@ -358,6 +430,9 @@
     internal_iso: { start: [0,0], end: [0,.125] }
   };
 
+  if (comparison) window.MobilityReferenceRig = { create: createRig, update: updateRig };
+  if (!host) return;
+
   try {
     const main = createView(document.getElementById('m3d-main'));
     const start = createView(document.getElementById('m3d-start'));
@@ -369,8 +444,10 @@
       if (host.hidden) return;
       const sample = samples[activeKind] || { start:[0,0], end:[1,.5] };
       renderView(main, activeKind, activeAmount, activeRaw);
-      renderView(start, activeKind, sample.start[0], sample.start[1]);
-      renderView(end, activeKind, sample.end[0], sample.end[1]);
+      if(start.canvas.offsetWidth){
+        renderView(start, activeKind, sample.start[0], sample.start[1]);
+        renderView(end, activeKind, sample.end[0], sample.end[1]);
+      }
     };
 
     window.Mobility3D = {
@@ -387,6 +464,7 @@
         return true;
       },
       hide() { host.hidden = true; },
+      refresh() { renderAll(); },
       setPhase(kind, amount, raw = amount) {
         if (!supportedKinds.includes(kind)) return;
         activeKind = kind; activeAmount = amount; activeRaw = raw;
