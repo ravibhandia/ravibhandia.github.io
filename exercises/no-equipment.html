@@ -3,17 +3,67 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A 15-minute no-equipment full-body and core workout, with optional handstand practice. Just floor space and a mat.">
-    <title>No-Equipment Workout — Ravi Bhandia</title>
+    <meta name="description" content="Five guided no-equipment workouts for travel: full body, upper body, lower body, hard mat abs and a quick circuit. Follow along with exercise demos, reps and timers.">
+    <title>No-equipment workouts — Ravi Bhandia</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/workout.css">
+    <link rel="stylesheet" href="../css/travel.css">
+    <script defer src="../js/three-r128.min.js"></script>
+    <script defer src="../js/mobility-opening-studio.js"></script>
+    <script defer src="../js/travel-moves.js"></script>
+    <script defer src="../js/travel-demo.js"></script>
+    <script defer src="../js/travel-session.js"></script>
 </head>
 <body>
     <main class="workout-page">
-        <a href="index.html" class="back-link">&larr; All exercise routines</a>
+        <nav class="travel-links" aria-label="Training"><a href="index.html">All routines</a><a href="workout.html">Gym plan</a></nav>
+        <section id="travel" aria-labelledby="travel-title" hidden>
+            <h1 class="workout-title" id="travel-title">No-equipment workouts</h1>
+            <div id="choices" role="group" aria-label="Choose a workout"></div>
+            <div class="travel-feature">
+                <div id="preview">
+                    <div class="studio" id="studio">
+                        <canvas id="figure" role="img"></canvas>
+                        <div id="illustration" hidden></div>
+                        <button id="animate" type="button">Pause demo</button>
+                    </div>
+                </div>
+                <div class="travel-info">
+                    <p id="tag" class="overline"></p>
+                    <h2 id="plan-name"></h2>
+                    <p id="about"></p>
+                    <div id="lengths" role="group" aria-label="Session length"></div>
+                    <label id="add-skill"><input type="checkbox" id="skill"> Pike or handstand <span>+5 min</span></label>
+                    <button id="begin" class="primary" type="button" aria-haspopup="dialog">Start session</button>
+                </div>
+            </div>
+            <p id="fit"></p>
+            <h2 class="list-heading">Session plan</h2>
+            <p id="format"></p>
+            <div id="outline"></div>
+            <aside class="travel-notes">
+                <details><summary>How to use this on a travel week</summary>
+                    <p>If you’re away all week, pick full body twice on nonconsecutive days, or alternate upper and lower days. Use mat abs in place of a core circuit. Don’t stack it on top of all three ab rounds.</p>
+                    <p>If you get one gym visit, prioritize loaded legs and pulling. Self-resisted rows are a travel option, not a substitute for heavy rows or weighted pull-ups.</p>
+                    <p>Do skills while fresh, before pressing. Keep Friday light before Saturday planche. Save harder planche work for your regular setup. <a href="workout.html#skills">Weekly skill plan</a></p>
+                </details>
+                <details id="safety"><summary>Readiness, substitutions &amp; stop rules</summary>
+                    <p>Use a dry, level surface. This is not an acute ankle-injury session. Load the foot only within your <a href="ankle.html#start">ankle progression</a>. Skip kick-ups and landings until ready. For a sore ankle, use only comfortable floor movements that let the foot rest.</p>
+                    <p>Stop for a hip pinch, sharp or spreading pain, tingling, numbness, weakness or instability. Keep elbow pain at or below 2/10 with no extra stiffness the next morning. Back off if symptoms are worse later or the next day.</p>
+                    <p>Use only familiar handstands with a safe, controlled exit. Right-leg entry only, no cartwheels. Use a grounded pike hold or skip skills if the surface or exit is unsafe. Skip pressing if tendon or nerve symptoms build.</p>
+                </details>
+                <details id="research"><summary>Why these ab exercises?</summary>
+                    <p>Reverse crunches train a controlled pelvic curl. Planks and dead bugs challenge you to keep your back from arching. Side planks work the obliques. The hard version adds controlled hip dips and hollow leg switches. The scaled version uses static side planks and a tucked hollow hold.</p>
+                    <p>In small lab studies, <a href="https://pubmed.ncbi.nlm.nih.gov/25325773/">longer-lever planks with a pelvic tuck</a> increased abdominal activity versus regular planks, and <a href="https://pubmed.ncbi.nlm.nih.gov/11726260/">reverse curls</a> strongly engaged the abs and obliques. These studies measured muscle activity, not which circuit builds the most muscle. The timing here is my programming.</p>
+                    <p>Progress one thing at a time: add one controlled rep, move the elbows slightly farther forward or extend a hold by five seconds within its time slot. Keep breathing. Stop when position changes. <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851">Mayo Clinic technique guide</a> · <a href="https://acsm.org/resistance-training-guidelines-update-2026/">ACSM strength guidance</a></p>
+                </details>
+            </aside>
+        </section>
+        <details id="original" open>
+        <summary>Just a mat · Original 15-minute guide</summary>
         <header class="workout-header">
             <p class="workout-kicker">Travel / at-home alternative</p>
-            <h1 class="workout-title">Just a mat</h1>
+            <h2 class="workout-title">Just a mat</h2>
             <p class="workout-subtitle">A short full-body session with extra core work for days without gym access. Add handstand practice when the space, surface and shoulders are ready.</p>
             <p class="page-updated">Updated October 16, 2026 · Ankle return guidance added</p>
         </header>
@@ -147,7 +197,31 @@
                 <li><a href="https://www.nasm.org/resource-center/exercise-library/pike-push-up">NASM: pike push-up technique</a></li>
             </ul>
         </section>
+        </details>
     </main>
+    <dialog id="session" aria-labelledby="move-title">
+        <div class="player">
+            <div class="toolbar">
+                <span id="counter"></span>
+                <label class="jump">Jump to<select id="jump" aria-label="Jump to exercise"></select></label>
+                <button id="exit" type="button">Exit</button>
+            </div>
+            <progress id="progress" aria-label="Session position"></progress>
+            <div class="move-heading"><p class="overline" id="stage"></p><h2 id="move-title" tabindex="-1"></h2></div>
+            <div id="screen"></div>
+            <div class="instructions">
+                <div class="dose"><strong id="dose"></strong><button id="adjust" aria-expanded="false" type="button">Adjust</button></div>
+                <p id="setup"></p><p id="cue"></p>
+            </div>
+            <div id="timer">
+                <span id="remaining" role="timer"></span>
+                <button id="run" type="button">Start timer</button>
+                <button id="reset" type="button">Reset</button>
+            </div>
+            <div class="actions"><button id="prev" type="button">Previous</button><button id="next" class="primary" type="button">Next</button></div>
+            <span class="sr-only" id="announce" aria-live="polite"></span>
+        </div>
+    </dialog>
     <script src="../js/transitions.js"></script>
 </body>
 </html>

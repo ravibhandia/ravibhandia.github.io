@@ -140,6 +140,18 @@ body {
     position: absolute;
 }
 
+/* Only this link sits above the workout card's full-size tap target. */
+.abs-shortcut {
+    position: relative;
+    width: fit-content;
+    padding: 12px 0;
+    font: 400 14px/1.5 var(--font-body);
+    color: var(--accent);
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .timing-guide {
     align-items: start;
     background: rgba(201, 168, 124, 0.055);
