@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.getElementById('anti-ai-toggle');
     const status = document.getElementById('anti-ai-status');
     const targets = [...document.querySelectorAll(
-        'h1, .bio, nav li, .currently-reading, .anti-ai-label, .anti-ai-help, .anti-ai-status, .ny-epigraph'
+        '#classic h1, .bio, nav li, .currently-reading, .anti-ai-label, .anti-ai-help, .anti-ai-status, .ny-epigraph, ' +
+        '.masthead > *, .introduction, .portrait, .print, .index-title, .browse, .sheet a, .chapters, .essay, .elsewhere'
     )];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
