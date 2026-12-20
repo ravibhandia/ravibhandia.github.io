@@ -3,26 +3,13 @@
     const links = [...menu.querySelectorAll('[data-view]')];
     const views = links.map(link => link.dataset.view);
     const key = 'ravi.home.view';
-    const themes = document.querySelectorAll('#themes button');
-    const entries = document.querySelectorAll('.sheet a');
-
-    function filter(selected) {
-        const theme = selected.textContent.toLowerCase();
-        let count = 0;
-        themes.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
-        entries.forEach(entry => {
-            entry.hidden = theme !== 'all' && entry.dataset.theme !== theme;
-            if (!entry.hidden) count++;
-        });
-        document.getElementById('count').textContent = count === 1 ? '1 entry' : count + ' entries';
-    }
-    themes.forEach(button => button.addEventListener('click', () => filter(button)));
+    const classic = document.getElementById('classic');
+    const gallery = document.getElementById('editions');
 
     function display(view) {
         document.documentElement.dataset.home = view;
-        document.querySelectorAll('[data-layout]').forEach(section => {
-            section.hidden = !section.dataset.layout.split(' ').includes(view);
-        });
+        classic.hidden = view !== 'classic';
+        gallery.hidden = view !== 'gallery';
         links.forEach(link => {
             if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
             else link.removeAttribute('aria-current');
@@ -42,15 +29,16 @@
     links.forEach(link => link.addEventListener('click', event => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const view = link.dataset.view;
+        if (view === document.documentElement.dataset.home && !location.hash) {
+            event.preventDefault();
+            return;
+        }
         try { history.pushState({home:view}, '', link.href); } catch { return; }
         event.preventDefault();
         display(view);
-        filter(themes[0]);
         window.scrollTo({top:0, behavior:'instant'});
     }));
     window.addEventListener('popstate', load);
     load();
-    document.getElementById('classic').hidden = true;
-    document.getElementById('editions').hidden = false;
     menu.hidden = false;
 })();
