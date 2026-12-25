@@ -31,61 +31,33 @@
     <title>Ravi Bhandia</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/home-views.css?v=2">
+    <link rel="stylesheet" href="css/home-views.css?v=3">
 </head>
 <body>
-    <!-- Small edition prints, shared by the three layouts. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <filter id="paper"><feTurbulence baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter>
-            <rect id="grain" width="600" height="420" opacity=".16" filter="url(#paper)"/>
-            <symbol id="marin" viewBox="0 0 600 420">
-                <path fill="#ead7b7" d="M0 0H600V420H0Z"/>
-                <circle cx="382" cy="110" r="60" fill="#dc7748"/>
-                <path fill="#95a8a1" d="M0 152L109 140 158 144 250 115 308 130 330 147 380 158 420 150 459 163 505 131 555 127 600 103V300H0Z"/>
-                <path fill="#477276" d="M0 117Q88 123 187 180T399 205L462 211 600 185V420H0Z"/>
-                <path fill="#b9caba" d="M0 229H600V420H0Z"/>
-                <path fill="#305455" d="M600 145Q493 168 371 233L286 256 409 260 355 274 600 314Z"/>
-                <path fill="#173d3a" d="M0 181Q95 206 207 266L372 323 600 314V420H0Z"/>
-                <path fill="#b58b4f" d="M600 233Q439 263 265 319L0 395V420H600Z"/>
-                <path fill="#f2dfb9" d="M0 399Q147 335 312 307T481 285Q485 279 429 273Q520 274 505 287C486 305 181 339 76 420H0Z"/>
-                <g stroke="#112e2e" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(240 320) rotate(-12)">
-                    <circle cx="-23" r="16"/><circle cx="23" r="16"/>
-                    <path d="M-23 0L-9-22 0 0H-23M0 0L13-20H-9L-11-25M23 0L11-25H19"/>
-                    <circle cx="8" cy="-49" r="5" fill="#112e2e"/>
-                    <path d="M2-44L-10-28" stroke="#e5532d" stroke-width="11"/>
-                    <path d="M-10-28L5-17 0 0M-10-28L-15-15 -5-6M2-42L11-30 20-25" stroke-width="5"/>
-                </g>
-                <g fill="#102f2e"><path id="cypress" d="M9 253C-5 204 9 89 17 62Q32 126 29 216L23 258 20 281H12Z"/>
-                    <use href="#cypress" x="24" y="50"/><use href="#cypress" x="53" y="90"/></g>
-                <use href="#grain"/>
-            </symbol>
-            <symbol id="stage-print" viewBox="0 0 600 420">
-                <path fill="#512733" d="M0 0H600V420H0Z"/>
-                <path fill="#79333a" d="M82 0H516V420H82Z"/>
-                <path stroke="#602733" stroke-width="30" d="M130 0L105 420M191 0L176 420M256 0L249 420M320 0L332 420M385 0L397 420M450 0L472 420"/>
-                <path fill="#322330" d="M0 337H600V420H0Z"/>
-                <path fill="#f2b981" opacity=".46" d="M227 0H310L491 353H128Z"/>
-                <ellipse cx="309" cy="353" rx="181" ry="24" fill="#edc290"/>
-                <g stroke="#291e2c" stroke-linecap="round">
-                    <path d="M322 165V350M294 354H349" stroke-width="6"/>
-                    <path d="M301 141L345 157" stroke-width="13"/>
-                    <circle cx="297" cy="139" r="12" fill="#291e2c"/>
-                    <path d="M350 158C389 202 308 281 345 343S484 348 551 420" stroke-width="3" fill="none"/>
-                    <path d="M213 256L203 346M252 256L263 346M211 312H257" stroke-width="6"/>
-                    <ellipse cx="232" cy="255" rx="31" ry="6" fill="#291e2c"/>
-                </g>
-                <use href="#grain"/>
-            </symbol>
-        </defs>
-    </svg>
     <header class="masthead" hidden>
         <a class="wordmark" href="story.html">Ravi Bhandia</a>
         <nav class="editions" aria-label="Homepage layout">
             <a href="?view=gallery" data-view="gallery">Gallery</a>
             <a href="?view=classic" data-view="classic">Classic</a>
+            <details class="prototypes">
+                <summary>Prototypes</summary>
+                <div class="prototype-links">
+                    <a href="night-preview/index.html">
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M25 21a12 12 0 0 1-14-16 12 12 0 1 0 14 16Z"/><path d="M21 4v6m-3-3h6m3 5v4m-2-2h4"/></svg>
+                        <span>After Hours<small>Take a walk in the dark.</small></span>
+                    </a>
+                    <a href="tattoos/index.html">
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 28q0-6 6-8c2-1 1-4 0-5-2-2-2-5-1-8 1-4 8-5 10-1 2 3 0 4 2 7l-2 1c0 3-1 4-5 3v2c1 3 7 2 8 9"/><path d="m12 25 2-1 2 1 1 3"/></svg>
+                        <span>The Tattoos I Never Got<small>Find five stories in ink.</small></span>
+                    </a>
+                    <a href="one-line/index.html">
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 21C10 23 23 6 16 5S5 27 15 26s14-16 7-14-1 12 8 5"/></svg>
+                        <span>A Single Continuous Line<small>Scroll to trace the story.</small></span>
+                    </a>
+                </div>
+            </details>
         </nav>
-        <a class="training-link" href="exercises/">Routines</a>
+        <a class="training-link" href="exercises/index.html">Routines</a>
     </header>
     <main class="page-content" id="main">
         <div id="classic">
@@ -97,7 +69,7 @@
                     <li>Read my <a href="https://ravibhandia.substack.com/">posts</a></li>
                     <li>Follow my <a href="https://twitter.com/ravi_bhandia">thoughts</a></li>
                     <li>My favorite <a href="quotes.html">quotes</a></li>
-                    <li>Browse my <a href="exercises/">exercise routines</a></li>
+                    <li>Browse my <a href="exercises/index.html">exercise routines</a></li>
                     <li>Send me a <a href="mailto:ravi@bhandia.com">message</a></li>
                 </ol>
             </nav>
@@ -111,30 +83,38 @@
                     <a class="text-link" href="#gallery">Explore the gallery</a>
                 </div>
                 <a class="portrait" href="story.html">
-                    <img src="images/ravi-story.jpg" width="512" height="640" alt="Ravi smiling on a wooden footbridge under the trees.">
+                    <img src="images/gallery/paris.jpg" width="768" height="1024" alt="Ravi smiling in front of the Eiffel Tower at night.">
                     <span class="legend"><small>01</small> A little about me</span>
                 </a>
             </section>
-            <section id="gallery" aria-label="Two more chapters">
-                <a class="print" href="exercises/">
-                    <svg viewBox="0 0 600 420" aria-hidden="true"><use href="#marin"/></svg>
+            <section id="gallery" aria-label="Rides, stand-up and handstands">
+                <a class="print" href="exercises/index.html">
+                    <img src="images/gallery/cycling.jpg" width="768" height="1024" loading="lazy" alt="Ravi lifting his bike above his head on a rocky overlook surrounded by autumn trees.">
                     <span class="legend"><small>02</small> On two wheels</span>
-                    <p>When I lived in San Francisco, I spent a lot of time on a bike in Marin. These days I keep my training notes here.</p>
+                    <p>When I lived in San Francisco, I spent a lot of time riding in Marin.</p>
                 </a>
                 <a class="print" href="story.html#sf">
-                    <svg viewBox="0 0 600 420" aria-hidden="true"><use href="#stage-print"/></svg>
+                    <img class="stage" src="images/gallery/on-stage.png" width="320" height="568" loading="lazy" alt="From the audience, Ravi in a yellow sweatshirt speaking into a microphone.">
                     <span class="legend"><small>03</small> On stage</span>
-                    <p>San Francisco is also where I tried standup comedy for the first time.</p>
+                    <p>San Francisco is also where I tried stand-up comedy for the first time.</p>
                 </a>
+                <figure class="print">
+                    <div class="film">
+                        <video width="720" height="960" playsinline muted controls preload="none"
+                               poster="images/gallery/handstand.jpg" src="images/gallery/handstand.mp4"
+                               aria-label="Ravi holding a freestanding handstand for 15 seconds, without sound.">
+                            <a href="images/gallery/handstand.mp4">Watch the handstand</a>
+                        </video>
+                        <button hidden class="play-hold" type="button" aria-label="Play the 15-second handstand">
+                            <span>Play &nbsp; 0:15</span>
+                        </button>
+                    </div>
+                    <figcaption>
+                        <span class="legend"><small>04</small> Upside down</span>
+                        <p>A 15-second handstand. <a href="exercises/workout.html">My training notes</a></p>
+                    </figcaption>
+                </figure>
             </section>
-            <nav class="elsewhere" aria-label="More from Ravi">
-                <a href="story.html">My story</a>
-                <a href="https://ravibhandia.substack.com/">Posts</a>
-                <a href="https://twitter.com/ravi_bhandia">Thoughts</a>
-                <a href="quotes.html">Favorite quotes</a>
-                <a href="exercises/">Exercise routines</a>
-                <a href="mailto:ravi@bhandia.com">Say hello</a>
-            </nav>
         </div>
         <section class="currently-reading" id="shelf" aria-labelledby="currently-reading-heading">
             <p class="currently-reading-label" id="currently-reading-heading">Currently reading</p>
@@ -162,14 +142,28 @@
             <p class="anti-ai-status" id="anti-ai-status" role="status" aria-live="polite"></p>
         </section>
         <aside class="ny-epigraph">
-            <p class="ny-epigraph-label">Currently Feeling</p>
-            <blockquote>
-                <p>&ldquo;One need never leave the confines of New York to get all the greenery one wishes&mdash;I can&rsquo;t even enjoy a blade of grass unless I know there&rsquo;s a subway handy.&rdquo;</p>
-                <cite>Frank O&rsquo;Hara, <em>Meditations in an Emergency</em></cite>
-            </blockquote>
+            <figure class="city-photo">
+                <img src="images/gallery/new-york.webp" loading="lazy" width="1600" height="1061" alt="Ravi and three friends with their arms around each other in New York.">
+                <figcaption class="legend"><small>05</small> A night in New York</figcaption>
+            </figure>
+            <div>
+                <p class="ny-epigraph-label">Currently Feeling</p>
+                <blockquote>
+                    <p>&ldquo;One need never leave the confines of New York to get all the greenery one wishes&mdash;I can&rsquo;t even enjoy a blade of grass unless I know there&rsquo;s a subway handy.&rdquo;</p>
+                    <cite>Frank O&rsquo;Hara, <em>Meditations in an Emergency</em></cite>
+                </blockquote>
+            </div>
         </aside>
+        <nav class="elsewhere" aria-label="More from Ravi">
+            <a href="story.html">My story</a>
+            <a href="https://ravibhandia.substack.com/">Posts</a>
+            <a href="https://twitter.com/ravi_bhandia">Thoughts</a>
+            <a href="quotes.html">Favorite quotes</a>
+            <a href="exercises/index.html">Exercise routines</a>
+            <a href="mailto:ravi@bhandia.com">Say hello</a>
+        </nav>
     </main>
-    <script src="js/home-views.js?v=2"></script>
+    <script src="js/home-views.js?v=3"></script>
     <script src="js/transitions.js"></script>
     <script src="js/anti-ai.js"></script>
 </body>

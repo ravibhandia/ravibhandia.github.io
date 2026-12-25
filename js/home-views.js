@@ -5,8 +5,41 @@
     const key = 'ravi.home.view';
     const classic = document.getElementById('classic');
     const gallery = document.getElementById('editions');
+    const video = gallery.querySelector('video');
+    const play = gallery.querySelector('.play-hold');
+
+    function showCover() {
+        video.controls = false;
+        play.hidden = false;
+    }
+    showCover();
+    play.addEventListener('click', () => {
+        play.hidden = true;
+        video.controls = true;
+        video.focus({preventScroll:true});
+        video.play().catch(showCover);
+    });
+    video.addEventListener('ended', () => {
+        showCover();
+        if (document.activeElement === video) play.focus({preventScroll:true});
+    });
+
+    const prototypes = menu.querySelector('.prototypes');
+    function dismiss(event) {
+        if (!prototypes.contains(event.target)) prototypes.open = false;
+    }
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !prototypes.open) return;
+        prototypes.open = false;
+        prototypes.querySelector('summary').focus();
+    });
+    window.addEventListener('pageshow', () => { prototypes.open = false; });
 
     function display(view) {
+        prototypes.open = false;
+        if (view !== 'gallery') video.pause();
         document.documentElement.dataset.home = view;
         classic.hidden = view !== 'classic';
         gallery.hidden = view !== 'gallery';

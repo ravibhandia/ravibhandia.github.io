@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111210">
+  <meta name="description" content="Ravi Bhandia. California, New York, and a few things along the way. A story in one continuous line.">
+  <title>Along the way — Ravi Bhandia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='30' fill='%23111210'/%3E%3Cpath d='M18 44L27 14C43 10 46 28 25 29L43 45' fill='none' stroke='%23e6e2d6' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: dark; --ink:#e7e4da; --muted:#a19f94; --paper:#111210; --vh:100svh; }
+    * { box-sizing:border-box; }
+    html { background:var(--paper); scroll-behavior:auto; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    ::selection { color:var(--paper); background:var(--ink); }
+    a { color:inherit; text-decoration:none; text-underline-offset:6px; }
+    a:hover { text-decoration:underline; }
+    a:focus-visible, button:focus-visible { outline:1px solid var(--ink); outline-offset:7px; border-radius:1px; }
+    button { font:inherit; color:inherit; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .masthead { position:fixed; z-index:5; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:30px 4.4vw; pointer-events:none; background:linear-gradient(var(--paper) 60%,transparent); }
+    .masthead a { pointer-events:auto; min-height:44px; display:inline-flex; align-items:center; }
+    .name { font-size:14px; letter-spacing:.025em; }
+    .skip { font-size:12px; color:var(--muted); gap:13px; }
+    .skip span { font-size:18px; }
+    .drawing { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .drawing svg { width:100%; height:100%; display:block; overflow:visible; }
+    #thread { fill:none; stroke:var(--ink); stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+    main { position:relative; z-index:1; }
+    .chapter { height:var(--vh); min-height:580px; position:relative; display:flex; align-items:center; padding:0 8.3vw; }
+    .copy { width:320px; max-width:31vw; padding-bottom:7px; }
+    .eyebrow { margin:0 0 25px; font-size:10px; font-weight:400; letter-spacing:.15em; color:var(--muted); text-transform:uppercase; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.045em; line-height:1.12; font-size:clamp(38px,4.25vw,62px); margin:0 0 25px; }
+    h1 em,h2 em { font-weight:400; }
+    .memory { color:var(--muted); font-size:14px; line-height:1.85; font-weight:400; max-width:285px; margin:0; }
+    .chapter-link { display:inline-flex; align-items:center; min-height:44px; font-size:12px; margin-top:19px; gap:20px; }
+    .chapter-link span { color:var(--muted); font-size:16px; }
+    .scroll-note { position:absolute; bottom:44px; left:8.3vw; font-size:11px; color:var(--muted); letter-spacing:.035em; display:flex; align-items:center; gap:17px; margin:0; }
+    .scroll-note span { font-size:20px; font-weight:200; }
+    .folio { position:fixed; z-index:3; bottom:40px; right:4.4vw; color:var(--muted); font-size:10px; letter-spacing:.12em; font-variant-numeric:tabular-nums; pointer-events:none; }
+    .folio i { display:inline-block; width:26px; height:1px; background:#55574f; vertical-align:middle; margin:0 12px; }
+    #content:focus { outline:none; }
+    .ending .copy { width:340px; }
+    .ending .eyebrow { margin-bottom:24px; }
+    .ending h2 { font-size:clamp(38px,4.25vw,58px); }
+    .destinations { margin-top:24px; display:grid; grid-template-columns:max-content max-content; gap:0 32px; font-size:12px; }
+    .destinations a { display:flex; gap:15px; justify-content:space-between; align-items:center; min-height:44px; }
+    .destinations a span { font-size:14px; color:var(--muted); }
+    .replay { position:absolute; bottom:40px; left:8.3vw; font-size:11px; min-height:44px; display:inline-flex; align-items:center; gap:12px; color:var(--muted); }
+    .signature-label { position:absolute; left:59.8%; bottom:17%; font-size:10px; letter-spacing:.19em; text-transform:uppercase; color:var(--muted); }
+    .motion-note { display:none; }
+    @media (min-width:1700px) { .copy { max-width:370px; width:370px; } .memory { font-size:16px; max-width:320px; } }
+    @media (max-width:700px) {
+      .masthead { padding:18px 24px; }
+      .name { font-size:12px; }
+      .skip { font-size:11px; gap:8px; }
+      .drawing { inset:0; }
+      #thread { stroke-width:2.3; }
+      .chapter { padding:0 30px; min-height:780px; align-items:flex-end; }
+      .copy { max-width:none; width:100%; padding-bottom:105px; }
+      .eyebrow { font-size:9px; margin-bottom:15px; }
+      h1,h2 { font-size:39px; margin-bottom:15px; line-height:1.06; letter-spacing:-.045em; }
+      h1 br,h2 br { display:none; }
+      .memory { font-size:12px; line-height:1.8; max-width:315px; }
+      .chapter-link { margin-top:8px; font-size:11px; }
+      .scroll-note { bottom:35px; left:30px; font-size:10px; }
+      .folio { display:none; }
+      .folio i { width:16px; margin:0 8px; }
+      .ending .copy { width:100%; padding-bottom:90px; }
+      .ending .eyebrow { margin-bottom:14px; }
+      .ending h2 { font-size:35px; margin-bottom:15px; }
+      .destinations { margin-top:15px; column-gap:36px; font-size:11px; }
+      .destinations a { min-height:44px; }
+      .replay { left:30px; bottom:26px; font-size:10px; }
+      .signature-label { left:0; right:0; text-align:center; top:var(--signature-top,51%); bottom:auto; font-size:9px; }
+    }
+    @media (max-height:700px) and (min-width:701px) {
+      .chapter { min-height:500px; }
+      .masthead { padding-top:15px; }
+      h1,h2 { font-size:42px; }
+      .folio { bottom:24px; }
+      .scroll-note,.replay { bottom:24px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .motion-note { display:inline; }
+      #thread { stroke-dashoffset:0 !important; }
+    }
+    /* With scripting off, the complete, connected drawing follows the document. */
+    .no-js .drawing { position:absolute; height:500svh; min-height:2900px; bottom:auto; }
+    .no-js .drawing svg { height:100%; }
+    .no-js .folio { display:none; }
+    @media (max-width:700px) {
+      .no-js .drawing { top:0; height:500svh; min-height:3900px; }
+    }
+  </style>
+</head>
+<body class="no-js">
+  <header class="masthead">
+    <a class="name" href="../index.html" aria-label="Ravi Bhandia — back home">← Ravi Bhandia</a>
+    <a class="skip" href="#content">Skip to links <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <div class="drawing" aria-hidden="true">
+    <svg id="canvas" viewBox="0 0 1200 4000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <!-- One pen stroke. One M command. No icon swaps, masks, or crossfades. -->
+      <path id="thread" d="M390 610
+        C465 610 546 601 640 600
+        C584 600 540 557 540 500 C540 445 584 400 640 400
+        C696 400 740 445 740 500 C740 557 695 600 640 600
+        C639 567 640 531 640 500 L732 345 L811 500 L640 500
+        L811 500 L866 345 L732 345 L722 319 L700 319
+        C695 319 694 312 701 310 L752 310 C762 311 761 319 752 319
+        L722 319 L732 345 L811 500
+        C821 508 830 500 826 490 C822 480 809 480 805 489
+        C801 500 809 507 817 504 L846 510 L825 510 L811 500
+        L866 345 L940 500 L866 345 L855 304
+        C880 294 908 298 910 315 C912 330 896 334 889 324
+        C894 337 916 332 916 317 C917 295 887 284 855 294
+        L844 297 L866 345 L940 500
+        C941 534 940 568 940 600
+        C884 600 840 555 840 500 C840 444 884 400 940 400
+        C996 400 1040 444 1040 500 C1040 555 996 600 940 600
+        C1030 616 1125 629 1115 704 C1102 775 1012 760 878 775
+        C760 800 780 880 907 904 C1052 944 1075 986 885 1030
+        C810 1045 787 1080 718 1105
+        C699 1117 691 1138 676 1133 Q649 1119 640 1128
+        C624 1135 620 1155 605 1164 Q588 1169 570 1178
+        C546 1190 546 1207 533 1214 Q512 1229 499 1231 L460 1277
+        C515 1273 558 1248 598 1249 Q632 1220 645 1218 Q659 1216 672 1228
+        Q699 1190 710 1198 Q728 1203 737 1211 Q762 1170 774 1172 L802 1185
+        C821 1173 825 1145 842 1133 Q861 1124 869 1108 Q883 1086 896 1087
+        C918 1088 923 1110 955 1122 Q969 1133 978 1161
+        Q1000 1178 1019 1183 Q1031 1190 1044 1212 Q1062 1224 1087 1232 L1122 1272
+        C1074 1324 1032 1341 950 1351
+        C989 1281 961 1265 883 1256 C806 1242 753 1271 682 1290
+        C625 1307 592 1329 543 1350 C499 1371 547 1383 639 1374
+        C747 1365 848 1346 959 1370 C1104 1400 1102 1489 968 1518
+        C838 1540 789 1544 793 1603
+        C767 1681 573 1743 555 1876 C531 1968 549 2097 570 2168
+        C610 2176 653 2179 690 2180
+        C699 2180 703 2174 703 2168 L716 2068 Q719 2040 719 2020
+        C716 1995 716 1967 732 1936 L693 1825
+        C689 1816 690 1804 699 1803 C707 1802 710 1811 714 1823 L761 1920
+        L818 1809 C825 1796 828 1800 834 1806 C839 1811 841 1820 833 1833 L797 1951
+        C793 1964 790 1978 788 1998 L791 2049 L806 2169
+        Q809 2175 818 2176 L837 2179 C843 2182 843 2187 836 2189
+        L800 2187 Q790 2186 786 2176 L766 2074
+        C758 2060 747 2061 745 2073
+        C760 2070 769 2085 768 2099 C766 2117 750 2127 734 2121
+        C716 2115 710 2100 717 2086 C721 2079 728 2075 738 2075
+        C740 2066 745 2057 751 2053 C756 2048 755 2038 747 2033
+        C737 2027 729 2038 730 2052 L725 2166
+        C725 2184 722 2191 699 2192 L675 2190 C657 2188 656 2182 671 2180 L690 2180
+        C801 2202 901 2198 1013 2197 C1101 2195 1141 2262 1090 2320
+        C1021 2409 860 2397 891 2489 C912 2542 879 2582 828 2623
+        C801 2644 787 2706 810 2735
+        C788 2734 773 2717 773 2696 L773 2662 C773 2641 789 2625 810 2625
+        C833 2625 850 2643 850 2665 L850 2697 C850 2719 829 2735 810 2735
+        C788 2732 782 2718 782 2704 L840 2704
+        C844 2704 844 2693 840 2693 L783 2693
+        C779 2693 779 2682 783 2682 L840 2682
+        C844 2682 844 2671 840 2671 L783 2671
+        C779 2663 783 2654 790 2654 L831 2654
+        C836 2654 838 2660 838 2665 L838 2705
+        C838 2722 825 2735 810 2735
+        L810 2966
+        C768 2966 721 2981 748 2991 C782 3000 891 2999 905 2985
+        C915 2976 873 2965 810 2966 L814 2734
+        C889 2756 900 2821 867 2866 C843 2898 889 2949 934 2974
+        C1008 3016 1114 2965 1068 2928 C1028 2896 962 2939 990 2983
+        C1029 3035 1138 3078 1068 3154 C997 3238 949 3213 688 3278
+        C509 3323 466 3457 500 3540 C522 3596 534 3632 500 3690
+        C555 3650 574 3542 627 3490 C651 3469 638 3495 622 3543 L580 3683
+        C597 3620 618 3643 646 3604 C691 3561 724 3475 706 3471
+        C684 3469 664 3476 638 3495 C613 3512 589 3554 570 3579
+        C634 3569 673 3598 700 3646 C713 3669 723 3681 743 3679
+        C764 3673 791 3628 803 3596 C808 3572 791 3567 776 3577
+        C751 3590 737 3614 740 3639 C742 3666 767 3672 788 3646 L805 3582
+        C793 3626 786 3668 810 3670 C836 3672 854 3627 862 3591
+        C862 3615 862 3656 875 3672 C901 3661 929 3616 930 3588
+        C932 3576 924 3579 924 3590 C926 3604 940 3609 953 3597
+        C961 3589 965 3581 964 3567 C963 3559 960 3550 968 3548
+        C976 3546 979 3555 973 3561 C969 3565 964 3562 964 3567 L944 3646
+        C937 3665 965 3679 1000 3658 C1040 3634 1076 3634 1092 3645
+        C1102 3660 1087 3686 1048 3699
+        C899 3737 707 3725 555 3751"/>
+    </svg>
+  </div>
+
+  <main id="story">
+    <section class="chapter" id="beginning" aria-labelledby="opening-title">
+      <div class="copy">
+        <p class="eyebrow">A few things along the way</p>
+        <h1 id="opening-title">Life takes<br> a few <em>turns.</em></h1>
+        <p class="memory">I’m Ravi. I grew up in California<br> and now call New York home.</p>
+      </div>
+      <p class="scroll-note">Follow the line <span aria-hidden="true">↓</span><span class="motion-note"> · motion reduced</span></p>
+    </section>
+
+    <section class="chapter" id="marin" aria-labelledby="marin-title">
+      <div class="copy">
+        <p class="eyebrow">01 / Marin, California</p>
+        <h2 id="marin-title">Out past<br> the <em>city.</em></h2>
+        <p class="memory">When I lived in San Francisco,<br> I spent a lot of time on a bike in Marin.</p>
+        <a class="chapter-link" href="../story.html#sf">More of the story <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="chapter" id="practice" aria-labelledby="practice-title">
+      <div class="copy">
+        <p class="eyebrow">02 / A work in progress</p>
+        <h2 id="practice-title">A different<br> <em>perspective.</em></h2>
+        <p class="memory">Handstands, strength, mobility.<br> My training plan is a living document.</p>
+        <a class="chapter-link" href="../exercises/index.html">The routines I keep <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="chapter" id="onstage" aria-labelledby="stage-title">
+      <div class="copy">
+        <p class="eyebrow">03 / San Francisco</p>
+        <h2 id="stage-title">A first time<br> for <em>everything.</em></h2>
+        <p class="memory">San Francisco was also where<br> I tried standup comedy for the first time.</p>
+        <a class="chapter-link" href="../story.html#sf">That chapter <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="chapter ending" id="content" tabindex="-1" aria-labelledby="end-title">
+      <div class="copy">
+        <p class="eyebrow">04 / New York, these days</p>
+        <h2 id="end-title">Still <em>curious.</em></h2>
+        <p class="memory">Building AI products across healthcare<br> and cybersecurity. Always more to learn.</p>
+        <nav class="destinations" aria-label="More from Ravi">
+          <a href="../story.html">My story <span aria-hidden="true">↗</span></a>
+          <a href="https://ravibhandia.substack.com/">Writing <span aria-hidden="true">↗</span></a>
+          <a href="../exercises/index.html">Routines <span aria-hidden="true">↗</span></a>
+          <a href="mailto:ravi@bhandia.com">Say hello <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <p class="signature-label">Ravi Bhandia</p>
+      <a class="replay" href="#beginning"><span aria-hidden="true">↑</span> Back to the first turn</a>
+    </section>
+  </main>
+  <div class="folio" aria-hidden="true"><span id="position">01</span><i></i>05</div>
+  <script>
+  (() => {
+    'use strict';
+    const body = document.body;
+    const canvas = document.getElementById('canvas');
+    const line = document.getElementById('thread');
+    const chapters = [...document.querySelectorAll('.chapter')];
+    const counter = document.getElementById('position');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = matchMedia('(max-width: 700px)');
+    const original=line.getAttribute('d').replace(/\s+/g,' ').trim();
+    const slice=(start,end) => original.slice(original.indexOf(start),end?original.indexOf(end):undefined);
+    const shapes=[
+      {start:[390,610],end:[940,600],d:slice('M390 610','C1030 616')},
+      {start:[885,1030],end:[959,1370],d:slice('C810 1045','C1104 1400')},
+      {start:[793,1603],end:[1013,2197],d:slice('C767 1681','C1101 2195')},
+      {start:[828,2623],end:[990,2983],d:slice('C801 2644','C1029 3035')},
+      {start:[688,3278],end:[555,3751],d:slice('C509 3323')}
+    ];
+    const translate=(d,dy) => d.replace(/([MLCQ])([^MLCQ]*)/g,(_,command,values) => {
+      const numbers=values.match(/-?\d*\.?\d+/g).map(Number);
+      return command+numbers.map((value,i)=>i%2?(value+dy).toFixed(2):value).join(' ')+' ';
+    });
+    let total=0, ends=[], height=0, frame=0, scale=1, builtFor='';
+    const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+    function buildDrawing() {
+      const key=`${narrow.matches}:${innerWidth}:${height}`;
+      if(key===builtFor) return;
+      builtFor=key;
+      let drawing=original, prefixes=[];
+      if(narrow.matches) {
+        // The same five pen gestures, with longer connections in the phone's outer margin.
+        // Their vertical movement now matches the document exactly, including between scenes.
+        scale=innerWidth/780;
+        const spacing=height/scale;
+        const offset=Math.min(142,height*.1667)/scale;
+        document.documentElement.style.setProperty('--signature-top',`${(offset+551)*scale+20}px`);
+        drawing='';
+        shapes.forEach((shape,i)=>{
+          const dy=i*(spacing-800)+offset;
+          if(i) {
+            const previous=shapes[i-1];
+            const previousDy=(i-1)*(spacing-800)+offset;
+            const ey=previous.end[1]+previousDy;
+            const sx=shape.start[0], sy=shape.start[1]+dy;
+            drawing+=`C1120 ${ey+30} 1140 ${ey+100} 1140 ${ey+200} C1140 ${sy-180} ${sx+100} ${sy-100} ${sx} ${sy} `;
+            prefixes.push(drawing);
+          }
+          drawing+=translate(shape.d,dy);
+        });
+      } else {
+        prefixes=['C760 800','C767 1681','C912 2542','C509 3323'].map(marker=>original.slice(0,original.indexOf(marker)));
+      }
+      // Five measurements, rather than sampling thousands of points on every resize.
+      ends=prefixes.map(prefix=>{line.setAttribute('d',prefix); return line.getTotalLength();});
+      line.setAttribute('d',drawing);
+      total=line.getTotalLength();
+      ends.push(total);
+      line.style.strokeDasharray=`${total} ${total}`;
+    }
+    function render() {
+      frame=0;
+      const top=window.scrollY;
+      const progress=clamp(top/height,0,4);
+      const chapter=Math.min(3,Math.floor(progress));
+      const fraction=progress-chapter;
+      const end=ends[chapter]+(ends[chapter+1]-ends[chapter])*clamp(fraction*1.22,0,1);
+      // Exact scroll position, with no animation tail: forward and reverse are identical.
+      line.style.strokeDashoffset=reduced.matches?'0':`${total-end}`;
+      if(narrow.matches) canvas.setAttribute('viewBox',`380 ${top/scale} 780 ${innerHeight/scale}`);
+      else canvas.setAttribute('viewBox',`0 ${progress*800} 1200 800`);
+      counter.textContent=String(Math.round(progress)+1).padStart(2,'0');
+      body.dataset.chapter=String(Math.round(progress));
+    }
+    function requestRender() { if (!frame) frame=requestAnimationFrame(render); }
+    function resize() {
+      // Stable viewport units avoid a jump as a mobile browser's address bar retracts.
+      const previousHeight=height;
+      const previousPosition=height?window.scrollY/height:0;
+      const minimum=narrow.matches?780:(innerHeight<=700?500:580);
+      const probe=document.createElement('div');
+      probe.style.cssText='position:absolute;height:100svh;pointer-events:none;visibility:hidden';
+      body.append(probe);
+      height=Math.max(minimum,probe.getBoundingClientRect().height||innerHeight);
+      probe.remove();
+      document.documentElement.style.setProperty('--vh',`${height}px`);
+      buildDrawing();
+      if(previousHeight && previousHeight!==height) window.scrollTo(0,previousPosition*height);
+      requestRender();
+    }
+    body.classList.remove('no-js');
+    window.addEventListener('scroll',requestRender,{passive:true});
+    window.addEventListener('resize',resize,{passive:true});
+    reduced.addEventListener('change',requestRender);
+    narrow.addEventListener('change',resize);
+    document.querySelector('.skip').addEventListener('click',() => {
+      // Native anchor navigation handles scrolling; focus makes the shortcut useful to keyboards.
+      requestAnimationFrame(() => document.getElementById('content').focus({preventScroll:true}));
+    });
+    document.querySelector('.replay').addEventListener('click',() => {
+      requestAnimationFrame(() => document.querySelector('.name').focus({preventScroll:true}));
+    });
+    resize();
+    render();
+    window.addEventListener('pageshow',requestRender);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A small life, scattered in the dark. An interactive alternate world for Ravi Bhandia.">
+  <title>After hours — Ravi Bhandia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23c9a87c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="night.css">
+  <script src="night.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="identity" href="../index.html" aria-label="Ravi Bhandia — back home"><span>← Ravi Bhandia</span><small>AFTER HOURS <i>·</i> A PLAYABLE SKETCH</small></a>
+    <nav aria-label="Ways to explore"><a href="#directory" id="directory-open">All links <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section id="world" tabindex="0" aria-label="Night world. Use the arrow keys to walk, Z to discover a nearby object, and Escape to close a note." aria-describedby="manual">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="opening" id="opening"><h1>A small life,<br><em>scattered in the dark.</em></h1><p>Take a few steps. See what finds you.</p></div>
+      <div class="world-caption" aria-hidden="true"><span id="position">00 / 00</span><span id="place">You are here.</span></div>
+      <div id="nearby" class="nearby" hidden><kbd>Z</kbd><span id="nearby-label"></span></div>
+      <p class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true">You are in the center of the world. Walk in any direction to begin.</p>
+    </section>
+    <footer class="field-notes">
+      <button id="marks-open" class="marks-button" type="button"><span class="mark-dot" aria-hidden="true">◌</span><span id="mark-count">0 / 7 marks</span></button>
+      <p class="manual" id="manual"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> walk</span><span><kbd>Z</kbd> discover</span><span><kbd>Esc</kbd> return</span></p>
+      <span class="edition">A WALK, NOT A RACE.</span>
+    </footer>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="dpad"><button type="button" data-dir="up" aria-label="Walk north">↑</button><button type="button" data-dir="left" aria-label="Walk west">←</button><span aria-hidden="true">·</span><button type="button" data-dir="right" aria-label="Walk east">→</button><button type="button" data-dir="down" aria-label="Walk south">↓</button></div>
+      <div class="touch-action"><button type="button" id="touch-discover" disabled aria-label="Discover nearby object"><b>Z</b><span>Discover</span></button><small id="touch-hint">Walk toward a glimmer.</small></div>
+    </div>
+  </main>
+  <dialog id="note" aria-labelledby="note-title"><button type="button" class="close" data-close aria-label="Close note">×</button><div id="note-content"></div><button type="button" class="walk-back" data-close>← Keep walking <kbd>Esc</kbd></button></dialog>
+  <dialog id="marks" aria-labelledby="marks-title"><button type="button" class="close" data-close aria-label="Close personal symbols">×</button><p class="eyebrow">THINGS YOU CARRY</p><h2 id="marks-title">A life, in a few marks.</h2><p class="intro">A tattoo can hold a much larger story. These imagined marks explore that idea: a small symbol for something you want to remember.</p><div id="mark-list"></div><p class="small-note" id="marks-note">Find an object to leave its mark here. You can carry one as you walk.</p><button type="button" class="walk-back" data-close>← Keep walking <kbd>Esc</kbd></button></dialog>
+  <dialog id="links" aria-labelledby="links-title"><button type="button" class="close" data-close aria-label="Close all links">×</button><p class="eyebrow">THE SHORT WAY</p><h2 id="links-title">Every door is open.</h2><p class="intro">No exploring required.</p><div id="directory-mount"></div><button type="button" class="walk-back" data-close>← Back to the world <kbd>Esc</kbd></button></dialog>
+  <section id="directory" class="directory-fallback" aria-labelledby="directory-title"><h2 id="directory-title">All links</h2><nav class="direct-links" aria-label="All destinations">
+    <a href="../story.html"><span>My story</span><small>California → New York</small><b>↗</b></a>
+    <a href="../story.html#sf"><span>On two wheels & on stage</span><small>The San Francisco chapter</small><b>↗</b></a>
+    <a href="../story.html#work"><span>Building things</span><small>AI, healthcare & cybersecurity</small><b>↗</b></a>
+    <a href="https://ravibhandia.substack.com/"><span>Posts</span><small>Writing & ideas</small><b>↗</b></a>
+    <a href="https://twitter.com/ravi_bhandia"><span>Thoughts</span><small>Notes along the way</small><b>↗</b></a>
+    <a href="../quotes.html"><span>Favorite quotes</span><small>Words that stay</small><b>↗</b></a>
+    <a href="../exercises/index.html"><span>Exercise routines</span><small>Practice & repetition</small><b>↗</b></a>
+    <a href="https://www.desiderata.com/desiderata.html"><span>Desiderata</span><small>Max Ehrmann · currently reading</small><b>↗</b></a>
+    <a href="https://tuttlepublishing.com/japan/the-chrysanthemum-and-the-sword-9784805319765"><span>The Chrysanthemum and the Sword</span><small>Ruth Benedict · currently reading</small><b>↗</b></a>
+    <a href="mailto:ravi@bhandia.com"><span>Say hello</span><small>ravi@bhandia.com</small><b>↗</b></a>
+    <a href="../index.html?view=classic"><span>Classic</span><small>The original site</small><b>↗</b></a>
+    <a href="../index.html?view=gallery"><span>Gallery</span><small>Photographs & personal notes</small><b>↗</b></a>
+  </nav></section>
+</body>
+</html>
