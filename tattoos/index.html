@@ -37,6 +37,29 @@
     .story[data-ink="lightning"] .shoulder-detail{display:block;width:100%;max-height:220px}
     .story[data-ink="lightning"] .story-body{font-size:14px}
 }
+.ankle-detail,.equation{display:none}
+.story[data-ink="raoult"] .equation{display:block;font:30px var(--serif);color:var(--ink);margin:0 0 25px}
+.equation sub,.equation sup{font:italic .57em var(--serif);line-height:0}
+.equation sup{margin-left:-.22em}
+@media(max-width:700px){
+    .story[data-ink="raoult"] .ankle-detail{display:block;width:min(60%,210px);margin:0 auto 18px}
+    .story[data-ink="raoult"] .equation{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+}
+.skip:not(:focus){clip-path:inset(50%)}
+.ink-detail{display:none;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.story[data-ink="marin"] .bike-detail,.story[data-ink="balance"] .balance-detail,
+.story[data-ink="home"] .skyline-detail,.story[data-ink="book"] .book-detail{
+    display:block;width:108px;max-height:94px;margin:0 0 22px
+}
+@media(max-width:700px){
+    .portrait svg{max-height:none}
+    .portrait{margin-top:0}
+    .portrait-caption{bottom:-8px}
+}
+
+#mark-marin .ink{stroke-width:3}
+#mark-marin .mark-label{font-size:18px}
+#mark-home .mark-label,#mark-balance .mark-label,#mark-book .mark-label{font-size:13px}
 </style>
 </head>
 <body>
@@ -70,6 +93,12 @@
     <use href="#lightning-art" mask="url(#detail-fade)"/>
   </svg>
 </div>
+<svg class="ink-detail bike-detail" viewBox="-61 -47 122 96" aria-hidden="true"><use href="#bike-ink" transform="rotate(-14)"/></svg>
+<svg class="ink-detail skyline-detail" viewBox="-50 -34 100 69" aria-hidden="true"><use href="#skyline-ink"/></svg>
+<svg class="ink-detail balance-detail" viewBox="-54 -57 120 110" aria-hidden="true"><use href="#balance-ink"/></svg>
+<svg class="ink-detail book-detail" viewBox="-47 -33 94 71" aria-hidden="true"><use href="#book-ink"/></svg>
+<svg class="ankle-detail" viewBox="0 0 240 240" aria-hidden="true"><use href="#ankle-study"/></svg>
+<p class="equation" role="img" aria-label="Partial vapor pressure of i equals the liquid mole fraction of i times the vapor pressure of pure i."><i>p</i><sub>i</sub> = <i>x</i><sub>i</sub> <i>p</i><sub>i</sub><sup>∗</sup></p>
 <div class="story-body" id="story-body"></div>
 <a class="story-link" id="story-link" href="../story.html"><span></span><span aria-hidden="true">↗</span></a>
 <p class="ink-note" id="ink-note"></p>
@@ -78,13 +107,14 @@
 </section>
 <div class="portrait" id="portrait" tabindex="-1" aria-label="An original stylized portrait with six imagined tattoos. Tab to each mark, then press Enter to read its story.">
 <svg viewBox="0 0 620 800" xmlns="http://www.w3.org/2000/svg" aria-labelledby="portrait-title portrait-desc">
-<title id="portrait-title">An unfinished self-portrait</title><desc id="portrait-desc">A hand-drawn figure turns gently toward the dark. Six imagined tattoos curve over the chest and arms: nerves branching into lightning from shoulder to wrist, a bicycle, a handstand, a microphone, an open book, and a landscape joining California and New York. Select a mark to read its story.</desc>
+<title id="portrait-title">An unfinished self-portrait</title><desc id="portrait-desc">Lightning branches like nerves from one shoulder. On the other arm, a bike climbs above a handstand, a line joins two coasts, and a book opens at the wrist. A detail shows Raoult’s law above the ankle. Select any of the six marks to read its story.</desc>
 <defs>
 <linearGradient id="skin" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#73745d" stop-opacity=".15"/><stop offset=".32" stop-color="#899080" stop-opacity=".22"/><stop offset=".64" stop-color="#5e6b5d" stop-opacity=".18"/><stop offset="1" stop-color="#252e27" stop-opacity=".09"/></linearGradient>
 <linearGradient id="head-light" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#b3aa87" stop-opacity=".21"/><stop offset="1" stop-color="#87927b" stop-opacity=".02"/></linearGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white"/><stop offset=".82" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
 <mask id="body-fade"><rect width="620" height="800" fill="url(#fade)"/></mask>
 <radialGradient id="light"><stop stop-color="#b9b19a" stop-opacity=".045"/><stop offset="1" stop-color="#b9b19a" stop-opacity="0"/></radialGradient>
+<clipPath id="ankle-crop"><circle cx="120" cy="120" r="109.5"/></clipPath>
 <linearGradient id="forks" gradientUnits="userSpaceOnUse" x1="449" y1="323" x2="497" y2="640">
   <stop stop-color="#f4cb89"/><stop offset=".35" stop-color="#ffe4ac"/>
   <stop offset=".74" stop-color="#d3a969"/><stop offset="1" stop-color="#b69364" stop-opacity=".45"/>
@@ -186,25 +216,40 @@
   </g>
   <text class="mark-label" x="488" y="312">LIGHTNING</text>
 </g>
-<g class="tattoo" id="mark-marin" data-story="marin" role="button" tabindex="0" aria-label="A bicycle for Marin. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(281 369) rotate(-9) skewX(-5)">
-<rect class="hit" x="-65" y="-48" width="130" height="94" rx="35"/><path class="focus-line" d="M-60 29Q0 54 59 27"/>
-<g class="ink"><circle cx="-31" cy="9" r="20"/><ellipse cx="32" cy="9" rx="20" ry="19"/><path d="M-31 9L-15-20 2 9H-31L-10-14H22L2 9M32 9L18-28H29M-15-20L-20-29H-11M-24-29H-7M2 9L9 14H15M18-28L15-34H23"/><circle cx="2" cy="9" r="3"/><path d="M-52 33Q-31 28-15 32T22 31T53 28" stroke-width=".75"/></g><text class="mark-label" x="0" y="-51" text-anchor="middle">MARIN</text>
+<g class="tattoo" id="mark-marin" data-story="marin" role="button" tabindex="0" aria-label="A bicycle climbing the upper arm for Marin. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(186 372) rotate(-14) scale(.54)">
+<rect class="hit" x="-87" y="-87" width="174" height="174" rx="50"/><path class="focus-line" d="M-60 37Q0 54 59 34"/>
+<g class="ink" id="bike-ink"><circle cx="-31" cy="9" r="20"/><ellipse cx="32" cy="9" rx="20" ry="19"/><path d="M-31 9L-15-20 2 9H-31L-10-14H22L2 9M32 9L18-28H29M-15-20L-20-29H-11M-24-29H-7M2 9L9 14H15M18-28L15-34H23"/><circle cx="2" cy="9" r="3"/><path d="M-52 33Q-31 28-15 32T22 31T53 28" stroke-width=".75"/></g><text class="mark-label" x="-78" y="-9" text-anchor="end">MARIN</text>
 </g>
-<g class="tattoo" id="mark-home" data-story="home" role="button" tabindex="0" aria-label="California to New York. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(389 373) rotate(10) scale(.94) skewX(8)">
-<rect class="hit" x="-49" y="-44" width="98" height="83" rx="25"/><path class="focus-line" d="M-45 32Q0 44 48 26"/>
-<g class="ink"><path d="M-43 16Q-31 5-23-4L-8 9 0 3 12 15M-43 18Q-23 14-9 19T20 20L43 16M8 14V-7H17V-17H24V-28H27V-17H32V15M32-3H42V16M-7 12V1H1V14"/><path d="M-35-3L-33-14 -30-6 -31 2M-33-14V10M21-9H24M21-3H24M21 3H24M36 3H38M36 9H38M-44 26Q-22 22-4 27T42 23" stroke-width=".85"/><circle cx="-15" cy="-21" r="6" stroke-width="1"/></g><text class="mark-label" x="0" y="52" text-anchor="middle">TWO COASTS</text>
+<g class="tattoo" id="mark-home" data-story="home" role="button" tabindex="0" aria-label="California to New York on the forearm. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(170 572) rotate(-7) scale(.88)">
+<rect class="hit" x="-56" y="-50" width="112" height="100" rx="20"/><path class="focus-line" d="M-45 34Q0 48 48 31"/>
+<g class="ink" id="skyline-ink"><path d="M-43 16Q-31 5-23-4L-8 9 0 3 12 15M-43 18Q-23 14-9 19T20 20L43 16M8 14V-7H17V-17H24V-28H27V-17H32V15M32-3H42V16M-7 12V1H1V14"/><path d="M-35-3L-33-14 -30-6 -31 2M-33-14V10M21-9H24M21-3H24M21 3H24M36 3H38M36 9H38M-44 26Q-22 22-4 27T42 23" stroke-width=".85"/><circle cx="-15" cy="-21" r="6" stroke-width="1"/></g><text class="mark-label" x="-73" y="2" text-anchor="end">TWO COASTS</text>
 </g>
-<g class="tattoo" id="mark-balance" data-story="balance" role="button" tabindex="0" aria-label="An inverted figure for handstands. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(177 486) rotate(12) skewX(-10)">
-<rect class="hit" x="-44" y="-59" width="88" height="119" rx="30"/><path class="focus-line" d="M-32 45Q0 62 33 44"/>
-<g class="ink"><circle cx="0" cy="26" r="6"/><path d="M-4 18C-9 10-10-1-7-12L-12-47Q-13-52-9-53L-4-53M5 18C9 9 11-1 7-12L15-44Q17-49 21-48L24-47M-7-12Q0-6 7-12M-5 9C-15 14-17 26-16 40M5 9C17 16 18 27 17 40M-22 41H-12M12 41H23M-28 47Q0 43 29 47"/><path d="M0-4L1 13M-10-46L-6-16M17-43L8-15" stroke-width=".65"/></g><text class="mark-label" x="0" y="-69" text-anchor="middle">UPSIDE DOWN</text>
+<g class="tattoo" id="mark-balance" data-story="balance" role="button" tabindex="0" aria-label="An inverted figure for handstands. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(174 473) rotate(11) scale(.86)">
+<rect class="hit" x="-52" y="-60" width="104" height="118" rx="30"/><path class="focus-line" d="M-32 45Q0 62 33 44"/>
+<g class="ink" id="balance-ink"><circle cx="0" cy="26" r="6"/><path d="M-4 18C-9 10-10-1-7-12L-12-47Q-13-52-9-53L-4-53M5 18C9 9 11-1 7-12L15-44Q17-49 21-48L24-47M-7-12Q0-6 7-12M-5 9C-15 14-17 26-16 40M5 9C17 16 18 27 17 40M-22 41H-12M12 41H23M-28 47Q0 43 29 47"/><path d="M0-4L1 13M-10-46L-6-16M17-43L8-15" stroke-width=".65"/></g><text class="mark-label" x="-56" y="5" text-anchor="end">UPSIDE DOWN</text>
 </g>
-<g class="tattoo" id="mark-stage" data-story="stage" role="button" tabindex="0" aria-label="A stage microphone for stand-up. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(403 505) rotate(-9) skewX(4)">
-<rect class="hit" x="-44" y="-62" width="88" height="126" rx="28"/><path class="focus-line" d="M-32 51Q0 64 33 48"/>
-<g class="ink"><g transform="rotate(21 0 -31)"><rect x="-8" y="-49" width="16" height="25" rx="8"/><path d="M-8-36H8M-6-43H6M-6-39H6M-5-24L-4-11H4L5-24M-7-31H7" stroke-width="1"/></g><path d="M0-13V45M-17 47L0 41 18 47M7-19C25-9 18 4 11 16C-5 40 27 44 24 57M-18-43L-23-46M-17-32L-25-31"/></g><text class="mark-label" x="0" y="-73" text-anchor="middle">FIRST SET</text>
+<!-- A separate study keeps the ankle visible at the same scale as the portrait. -->
+<g class="tattoo" id="mark-raoult" data-story="raoult" role="button" tabindex="0" aria-label="Raoult’s law above the ankle. Read its story." aria-expanded="false" aria-controls="story" transform="translate(9 60) scale(.95)">
+  <circle class="hit" cx="120" cy="120" r="110"/>
+  <circle class="focus-line" cx="120" cy="120" r="116"/>
+  <g id="ankle-study">
+    <circle cx="120" cy="120" r="110" fill="#151918" stroke="#bba680" stroke-opacity=".28"/>
+    <g clip-path="url(#ankle-crop)">
+      <path fill="url(#skin)" d="M87 -5C92 35 101 74 91 113Q87 130 66 141L37 160C22 169 6 169 -5 176V205C38 211 65 191 96 196C127 201 156 217 179 201C202 185 180 152 181 126C181 87 197 52 204 -5Z"/>
+      <path class="contour" d="M87 -5C92 35 101 74 91 113Q87 130 66 141L37 160C22 169 6 169 -5 176M-5 205C38 211 65 191 96 196C127 201 156 217 179 201C202 185 180 152 181 126C181 87 197 52 204 -5"/>
+      <path class="contour" d="M124 121C118 128 120 140 130 142Q141 145 145 134M93 112Q98 123 114 126"/>
+      <path class="inner-line" d="M127 20L129 41M158 33Q152 54 154 61M181 43Q170 80 168 114C166 135 155 151 143 154M118 108Q106 130 91 142L36 169M42 173Q71 164 95 150M152 157Q171 157 183 176M68 191C112 185 138 210 168 201"/>
+      <path class="hatching" d="M174 54l-9 25m13-19-12 34m12-22-11 33m9-18-8 24M157 185l6 7m-4-12 10 12m-8-17 13 14m-8-16 11 12M99 132l-9 12m15-14-10 14"/>
+      <g class="ink">
+        <text transform="translate(139 92) rotate(5)" text-anchor="middle" fill="#ebce9c" stroke="none" font-family="Georgia, serif" font-size="21" font-style="italic">p<tspan dy="5" font-size="13">i</tspan><tspan dy="-5" font-style="normal"> = </tspan>x<tspan dy="5" font-size="13">i</tspan><tspan dy="-5"> p</tspan><tspan dy="5" font-size="13">i</tspan><tspan dx="-3" dy="-13" font-size="13">*</tspan></text>
+      </g>
+    </g>
+  </g>
+  <text class="mark-label" x="120" y="257" text-anchor="middle">RAOULT’S LAW</text>
 </g>
-<g class="tattoo" id="mark-book" data-story="book" role="button" tabindex="0" aria-label="An open book for reading. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(206 662) rotate(-22) scale(1 .76) skewX(-9)">
-<rect class="hit" x="-44" y="-51" width="88" height="105" rx="24"/><path class="focus-line" d="M-40 35Q0 49 40 35"/>
-<g class="ink"><path d="M0-18C-10-27-23-29-33-27V22C-21 19-9 23 0 29C10 22 23 20 34 23V-26C22-28 11-25 0-18V29M-33-23L-39-21V28C-24 24-10 28 0 33C11 27 25 26 40 30V-21L34-23M-26-17Q-15-17-7-12M-26-8Q-15-8-7-3M-26 1Q-15 1-7 6M8-12Q18-18 27-17M8-3Q18-9 27-8M8 6Q18 0 27 1M22-26V-6L18-10 14-7V-24"/></g><text class="mark-label" x="0" y="-55" text-anchor="middle">A TURNING PAGE</text>
+<g class="tattoo" id="mark-book" data-story="book" role="button" tabindex="0" aria-label="An open book at the wrist. Read this imagined tattoo’s story." aria-expanded="false" aria-controls="story" transform="translate(198 661) rotate(-19) scale(.8 .64) skewX(-8)">
+<rect class="hit" x="-57" y="-63" width="114" height="137" rx="24"/><path class="focus-line" d="M-40 35Q0 49 40 35"/>
+<g class="ink" id="book-ink"><path d="M0-18C-10-27-23-29-33-27V22C-21 19-9 23 0 29C10 22 23 20 34 23V-26C22-28 11-25 0-18V29M-33-23L-39-21V28C-24 24-10 28 0 33C11 27 25 26 40 30V-21L34-23M-26-17Q-15-17-7-12M-26-8Q-15-8-7-3M-26 1Q-15 1-7 6M8-12Q18-18 27-17M8-3Q18-9 27-8M8 6Q18 0 27 1M22-26V-6L18-10 14-7V-24"/></g><text class="mark-label" x="-68" y="3" text-anchor="end">THE GOAL</text>
 </g>
 </svg>
 <p class="portrait-caption">a life, still in pencil.</p>
@@ -221,14 +266,36 @@ lightning: {
     kicker:'The shoulder',title:'Nerves &amp;<br><em>lightning.</em>',
     body:`<p>I still live with nerve pain. It’s why I tried to co‑found <em>Dial Health</em>. Our pitch was simple: “Remove the dialing from healthcare.”</p>
     <p>What stuck with me was how much <em>prior authorization</em> can get in the way. Your doctor can recommend care, and you’re still waiting for your insurer to say yes.</p>
-    <p>Later, at <em>Distyl AI</em>, I got to work on that problem from the other side, for one of the largest health insurers in the U.S.</p>`,
+    <p>Later, at <em>Distyl AI</em>, I got to work on that problem from the other side, for one of the largest health insurers in the U.S.</p>
+    <p>The bolt is a nod to <em>Gatorade</em>, too. I used to work at the PepsiCo plant in East Oakland, figuring out how to make it more efficiently.</p>`,
     link:'More of my story',url:'../story.html#work',note:'Lightning from across the room. Nerves up close.'
 },
-marin: {kicker:'A bicycle for Marin',title:'The long way<br><em>around.</em>',body:'When I lived in San Francisco, I spent a lot of time on a bike in Marin. If that chapter became a mark, it might be this: two wheels, a little road, room to keep going.',link:'That chapter of my story',url:'../story.html#sf',note:'A possible mark. A real place.'},
-home: {kicker:'A line between two coasts',title:'California.<br><em>Then New York.</em>',body:'I grew up in Los Altos, went to USC in Los Angeles, and studied data science at Berkeley. New York was my first time living outside California. Maybe home would be a line with room for both.',link:'The story between the coasts',url:'../story.html',note:'Two coasts. Nothing inked.'},
-balance: {kicker:'A small inversion',title:'A different<br><em>way up.</em>',body:'Handstands belong in this portrait, too. A small upside-down figure feels like a good possibility for the arm doing the work. For now, the movement is real. The ink is imagined.',link:'My exercise routines',url:'../exercises/index.html',note:'Trying it on. Still finding the balance.'},
-stage: {kicker:'A microphone for a first',title:'Taking<br><em>the mic.</em>',body:'San Francisco is where I made my stand-up comedy debut. A small microphone could hold that first: getting on stage and trying something new.',link:'Back to San Francisco',url:'../story.html#sf',note:'The debut happened. The tattoo didn’t.'},
-book: {kicker:'An open book',title:'One book.<br><em>A new direction.</em>',body:'Reading <em>The Goal</em> by Eliyahu M. Goldratt got me interested in data science. I went back to school at UC Berkeley. An open book feels right for a story that changed what came next.',link:'More words I keep close',url:'../quotes.html',note:'Some things leave a mark without ink.'}
+marin: {
+    kicker:'Upper arm · Marin',title:'Still <em>climbing.</em>',
+    body:'When I lived in San Francisco, I spent a lot of time on my bike in Marin. I’d tilt the front wheel up a little. Even when I’m standing still, the bike is climbing.',
+    link:'The San Francisco chapter',url:'../story.html#sf',note:'A little bit of Marin on my arm.'
+},
+home: {
+    kicker:'Forearm · California to New York',title:'Two coasts.<br><em>One line.</em>',
+    body:'I grew up in Los Altos, went to college in Los Angeles, and studied data science in Berkeley. New York was the first place I lived outside California. I’d draw the mountains and the skyline on the same line so I could carry both.',
+    link:'The story between the coasts',url:'../story.html',note:'California on one end. New York on the other.'
+},
+balance: {
+    kicker:'Arm · Handstands',title:'Fifteen<br><em>seconds.</em>',
+    body:'I have a video of myself holding a handstand for fifteen seconds. I’d put a tiny upside-down figure on the arm that helped hold me up.',
+    link:'My exercise routines',url:'../exercises/index.html',note:'When I’m upside down, he’s right side up.'
+},
+raoult: {
+    kicker:'The ankle',title:'Raoult’s <em>law.</em>',
+    body:`<p>I studied engineering and finance at USC. Engineering gets the tattoo.</p>
+    <p>Imagine mixing two liquids, an equal number of molecules of each. In an ideal mixture, each contributes half the vapor pressure it would have on its own.</p>`,
+    link:'The engineering years',url:'../story.html',note:'Just above the ankle bone, where a cuff might hide it.'
+},
+book: {
+    kicker:'Wrist · The Goal',title:'One book.<br><em>A new direction.</em>',
+    body:'Reading <em>The Goal</em> by Eliyahu M. Goldratt got me interested in data science. I went back to school at UC Berkeley. I’d put an open book on my wrist, right where I’d see it turning a page.',
+    link:'More words I keep close',url:'../quotes.html',note:'A reminder to keep reading.'
+}
 };
 const marks=[...document.querySelectorAll('.tattoo')];
 const keys=Object.keys(stories);
