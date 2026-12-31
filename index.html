@@ -33,30 +33,24 @@
     <meta name="theme-color" content="#1a1a1a">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/home-views.css?v=5">
+    <link rel="stylesheet" href="css/home-views.css?v=6">
 </head>
 <body>
     <header class="masthead">
-        <a class="wordmark" href="story.html">Ravi Bhandia</a>
-        <nav class="editions" aria-label="Homepage view">
-            <a href="?view=gallery" data-view="gallery">Gallery</a>
-            <button hidden type="button" class="view-switch" role="switch" aria-label="Classic view" aria-checked="true" aria-controls="main"><span></span></button>
-            <a href="?view=classic" data-view="classic">Classic</a>
-        </nav>
+        <a class="wordmark" href="?view=classic" data-view="classic" aria-label="Back to Ravi Bhandia’s homepage">&larr; Ravi Bhandia</a>
         <a class="night-link" href="night-preview/index.html">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z"/></svg>
             After Hours
         </a>
         <a class="training-link" href="exercises/index.html">Routines</a>
     </header>
-    <main class="page-content" id="main">
+    <main class="page-content" id="main" tabindex="-1">
         <div id="classic">
             <h1>Ravi Bhandia</h1>
             <p class="bio">Building AI products across healthcare and cybersecurity. Based in New York.</p>
             <nav>
                 <ol>
                     <li>See my <a href="story.html">story</a></li>
-                    <li>Explore my <a href="?view=gallery" data-view="gallery">photo gallery</a></li>
                     <li>Read my <a href="https://ravibhandia.substack.com/">posts</a></li>
                     <li>Follow my <a href="https://twitter.com/ravi_bhandia">thoughts</a></li>
                     <li>My favorite <a href="quotes.html">quotes</a></li>
@@ -154,7 +148,7 @@
             <a href="mailto:ravi@bhandia.com">Say hello</a>
         </nav>
       <nav class="marginalia" hidden aria-label="Hidden pages">
-        <a href="tattoos/index.html" aria-label="Six possibilities" title="Six possibilities">
+        <a href="tattoos/index.html" aria-label="The tattoos I never got" title="The tattoos I never got">
           <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 28q1-6 6-8c2-1 1-4 0-5-2-2-2-5-1-8 1-4 8-5 10-1 2 3 0 4 2 7l-2 1c0 3-1 4-5 3v2c1 3 7 2 9 9M11 25l2-1 2 1 1 3"/></svg>
         </a>
         <a href="one-line/index.html" aria-label="A Single Continuous Line" title="A Single Continuous Line">
@@ -194,7 +188,7 @@
                 After Hours
             </span>
         </a>
-        <a class="corner south west" href="tattoos/index.html" aria-label="Six possibilities — tattoos">
+        <a class="corner south west" href="tattoos/index.html" aria-label="Tattoos">
             <svg class="hint" viewBox="0 0 28 28" aria-hidden="true">
                 <path d="M18 2 5 16l8-1-3 11 13-15-8 1zM9 7 7 4m13 15 2 3"/>
             </svg>
@@ -204,7 +198,7 @@
                     <path class="branches" d="M88 29 81 26 77 15 70 12M81 26 66 23 58 27 49 24M77 24 66 15 57 15M66 23 63 17M73 25 63 34 60 43M89 31 95 17 92 9M94 21 101 15M90 31 105 30 114 38 121 38M102 30 110 25M98 40 112 46 118 57M75 58 68 54 60 65M99 54 104 63 111 68 109 77 117 84 118 99M111 68 118 68 125 78M93 59 82 77 74 79 69 92M101 82 91 84 81 98 82 106M99 86 103 96 94 111"/>
                     <path fill="currentColor" stroke="none" d="M76 15Q89 33 96 16Q90 30 105 30L94 32 102 40 82 57 104 49 93 72 106 79 86 117 99 82 86 76 94 57 65 68 95 41 86 33 76 45 83 31 64 23 82 27Z"/>
                 </svg>
-                Six possibilities
+                Tattoos
             </span>
         </a>
         <a class="corner south east" href="one-line/index.html" aria-label="A single continuous line">
@@ -219,7 +213,7 @@
             </span>
         </a>
     </nav>
-  <script src="js/home-views.js?v=5"></script>
+  <script src="js/home-views.js?v=6"></script>
   <script src="js/transitions.js"></script>
   <script src="js/anti-ai.js"></script>
 </body>

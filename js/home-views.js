@@ -7,7 +7,7 @@
 
     const drawings = document.querySelector('.marginalia');
     const corners = document.querySelector('.corners');
-    const toggle = document.querySelector('.view-switch');
+    const main = document.getElementById('main');
     const links = document.querySelectorAll('[data-view]');
     const classic = document.getElementById('classic');
     const gallery = document.getElementById('editions');
@@ -39,11 +39,6 @@
         corners.hidden = view !== 'classic';
         document.querySelector('meta[name="theme-color"]').content = view === 'classic' ? '#1a1a1a' : '#191a18';
         resetCorners();
-        toggle.setAttribute('aria-checked', String(view === 'classic'));
-        links.forEach(link => {
-            if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
-            else link.removeAttribute('aria-current');
-        });
     }
 
     function select(view) {
@@ -51,9 +46,8 @@
         const url = '?view=' + view;
         try { history.pushState(null, '', url); }
         catch { location.assign(url); return; }
-        const leavingClassic = classic.contains(document.activeElement) || corners.contains(document.activeElement);
         display(view);
-        if (leavingClassic) toggle.focus({preventScroll:true});
+        main.focus({preventScroll:true});
         window.scrollTo({top:0, behavior:'instant'});
     }
 
@@ -62,12 +56,6 @@
         event.preventDefault();
         select(link.dataset.view);
     }));
-    toggle.addEventListener('click', () => select(classic.hidden ? 'classic' : 'gallery'));
-    toggle.addEventListener('keydown', event => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        select(event.key === 'ArrowLeft' ? 'gallery' : 'classic');
-    });
 
     // Only the artwork moves. The four hit targets stay anchored to the viewport.
     const anchors = [...corners.querySelectorAll('.corner')];
@@ -148,6 +136,5 @@
     window.addEventListener('resize', resetCorners);
     window.addEventListener('scroll', () => { if (touchPreview) resetCorners(); });
     window.addEventListener('popstate', () => display(readingView()));
-    toggle.hidden = false;
     display(readingView());
 })();
