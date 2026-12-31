@@ -1,0 +1,80 @@
+#strength > h2 { margin-bottom: 10px; }
+#strength .ankle-note { max-width: 72ch; }
+.ankle-player {
+    margin: 22px 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+}
+.ankle-player [hidden] { display: none; }
+.ankle-player.guided {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    align-items: center;
+}
+.ankle-picker, .ankle-controls { display: flex; align-items: center; }
+.ankle-picker { grid-column: 1/-1; border-bottom: 1px solid var(--border); }
+.ankle-player button, .ankle-picker select {
+    background: transparent;
+    color: var(--text);
+    border: 0;
+    cursor: pointer;
+    font: 400 14px/1.2 var(--font-body, sans-serif);
+    min-height: 46px;
+    padding: 0 12px;
+}
+.ankle-picker select { flex: 1; min-width: 0; color-scheme: dark; }
+.ankle-picker button { width: 56px; color: var(--accent); font-size: 22px; }
+.ankle-player button:hover, .ankle-player select:hover { background: rgba(201,168,124,.09); }
+.ankle-player :focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.ankle-demo { align-self: start; }
+.ankle-scene {
+    position: relative;
+    height: clamp(320px, 42vw, 415px);
+    background: linear-gradient(#e9eee7,#c8d3c6);
+}
+.ankle-scene canvas { display: block; width: 100%; height: 100%; }
+.ankle-phase {
+    color: #29433e;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: rgba(233,238,231,.92);
+    font: 500 12px/1.2 var(--font-mono);
+}
+.ankle-controls button { flex: 1; padding: 0 4px; }
+.ankle-controls button:first-child { color: var(--accent); }
+.ankle-player input { display: block; width: calc(100% - 32px); height: 30px; margin: 0 16px 8px; accent-color: var(--accent); cursor: pointer; }
+.ankle-steps { padding: clamp(18px,3vw,38px); }
+.ankle-steps article:not([hidden]) + article:not([hidden]) { margin-top: 26px; }
+.ankle-steps h3 { font: 400 clamp(24px,2.4vw,32px)/1.13 var(--font-heading); margin: 0; }
+.ankle-steps p { margin-top: 12px; line-height: 1.6; }
+.ankle-steps .ankle-dose { font: 400 14px/1.6 var(--font-mono); color: var(--accent); margin: 8px 0 20px; }
+#strength .ankle-source { font-size: 13px; }
+#progress summary { padding: 18px 0; cursor: pointer; border-top: 1px solid var(--border); color: var(--text); }
+#progress details[open] { padding-bottom: 18px; }
+#progress .card-grid { margin-top: 16px; }
+@media (max-width: 760px) {
+    #strength { scroll-margin-top: 66px; padding-top: 12px; }
+    #strength > .section-kicker { display: none; }
+    #strength .ankle-note { font-size: 13px; line-height: 1.4; }
+    .ankle-player { margin-top: 12px; }
+    .ankle-player.guided { grid-template-columns: 100%; }
+    .ankle-picker button { width: 42px; padding: 0; }
+    .ankle-picker select { padding: 0 4px; font-size: 16px; }
+    .ankle-scene { height: clamp(205px, 28svh, 315px); }
+    .ankle-phase { top: 6px; left: 6px; font-size: 11px; }
+    .ankle-steps { padding: 8px 16px 18px; }
+    .ankle-steps p { line-height: 1.45; margin-top: 8px; }
+    .ankle-steps h3 { font-size: 22px; }
+    .ankle-steps .ankle-dose { margin: 5px 0 10px; font-size: 13px; }
+    .ankle-player { scroll-margin-top: 76px; }
+}
+@media print {
+    .ankle-player.guided, .ankle-player article[hidden] { display: block; }
+    .ankle-demo, .ankle-picker { display: none; }
+    .ankle-player article { break-inside: avoid; margin-bottom: 18px; }
+}

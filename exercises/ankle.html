@@ -7,6 +7,7 @@
     <title>Ankle Strength + Return to Training — Ravi Bhandia</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/workout.css">
+    <link rel="stylesheet" href="../css/ankle.css">
 </head>
 <body>
     <main class="workout-page">
@@ -15,18 +16,18 @@
             <p class="workout-kicker">After assessment + initial recovery</p>
             <h1 class="workout-title">Ankle strength + balance</h1>
             <p class="workout-subtitle">Build the strength and control that mobility alone does not cover. Move from comfortable loading to balance, then running and landing practice, using readiness rather than a fixed date.</p>
-            <p class="page-updated">Updated October 16, 2026 · Future progression, not immediate injury care</p>
+            <p class="page-updated">For training after initial recovery, not immediate injury care</p>
         </header>
         <section class="before-grid" aria-label="Ankle routine overview">
-            <div class="before-item"><span>Duration:</span> <strong>About 10–12 min for the strength block</strong></div>
-            <div class="before-item"><span>Frequency:</span> <strong>3 nonconsecutive days once ready</strong></div>
-            <div class="before-item"><span>Equipment:</span> <strong>Firm floor, wall and stable chair; no bands</strong></div>
+            <div class="before-item"><span>Strength:</span> <strong>5 exercises · 3 sets each</strong></div>
+            <div class="before-item"><span>Frequency:</span> <strong>2–3 nonconsecutive days a week</strong></div>
+            <div class="before-item"><span>Equipment:</span> <strong>Light loop band, bench, step and counter</strong></div>
             <div class="before-item"><span>Start when:</span> <strong>Assessed, loading permitted and walking comfortably</strong></div>
         </section>
         <nav class="plan-nav" aria-label="Ankle guide navigation">
             <a class="quick-link" href="#start">Before starting</a>
-            <a class="quick-link" href="#strength">Strength + balance</a>
-            <a href="#progress">Progress</a>
+            <a class="quick-link" href="#strength">3D exercises</a>
+            <a href="#progress">Easier start</a>
             <a href="#return">Running + jumping</a>
             <a href="#schedule">Weekly fit</a>
             <a href="workout.html#ankle">Gym plan</a>
@@ -41,51 +42,115 @@
                 <li><strong>Not a self-test for a fresh injury:</strong> do not try calf raises, single-leg balance or hops to prove that an acutely injured ankle is fine. New coldness, numbness or widespread blue/black discoloration needs urgent care.</li>
             </ul>
         </aside>
-        <section class="plan-section" id="strength">
-            <p class="section-kicker">Stage 1 · Comfortable walking and loading first</p>
-            <h2>The strength + balance block</h2>
-            <p>Use a stable support and a firm surface. Start with the easiest version. Rest 30–45 seconds between sets, longer if needed; the time estimate is not a deadline. Train both sides where applicable.</p>
-            <div class="card-grid">
-                <article class="plan-card">
-                    <h3>01 · Gentle knee-over-toes glide</h3>
-                    <p><strong>Dose:</strong> 1 × 6–8 per side.</p>
-                    <p><strong>Setup:</strong> face a wall, place one foot a short distance from it and use your hands for balance.</p>
-                    <p><strong>Move:</strong> bend that knee toward the wall over the middle toes while keeping the heel down, then return. Start close enough that the movement is comfortable.</p>
-                    <p><strong>Cue:</strong> small smooth movement, not a deep stretch. Do not force a front-of-ankle pinch or pain above the joint. This is the mobility component, not the whole routine.</p>
-                </article>
-                <article class="plan-card">
-                    <h3>02 · Supported calf raise</h3>
-                    <p><strong>Dose:</strong> 2 × 8–12; begin with both feet sharing the load.</p>
-                    <p><strong>Setup:</strong> stand near a wall, feet hip width, hands lightly supporting balance.</p>
-                    <p><strong>Move:</strong> raise heels slowly, pause briefly and lower over about three seconds. Keep pressure spread across the forefoot; do not roll onto the outside edge.</p>
-                    <p><strong>Alternate sessions:</strong> use straight knees one session and a small, maintained knee bend the next. Choose one version per session at first. If standing is not comfortable, ask your clinician for a seated starting version.</p>
-                </article>
-                <article class="plan-card">
-                    <h3>03 · Outward ankle press</h3>
-                    <p><strong>Dose:</strong> 3 × 10-sec gentle holds per side, resting 10–20 sec between holds.</p>
-                    <p><strong>Setup:</strong> sit in a stable chair with the knee pointing forward. Place the outer edge of the forefoot against a wall, leaving the ankle bone clear of the wall.</p>
-                    <p><strong>Move:</strong> gently try to move the forefoot outward into the wall without actually moving it. Keep the knee and hip still; release slowly.</p>
-                    <p><strong>Cue:</strong> easy pressure, around 3–4/10 effort, not a maximal push. Skip if it reproduces pain, especially above the ankle. A clinician can later progress this to moving resistance.</p>
-                </article>
-                <article class="plan-card">
-                    <h3>04 · Supported single-leg balance</h3>
-                    <p><strong>Dose:</strong> 2 × 20–30 sec per side.</p>
-                    <p><strong>Setup:</strong> stand beside a wall or stable counter on firm ground, eyes open.</p>
-                    <p><strong>Move:</strong> shift onto one foot and lift the other only when comfortable. Keep the standing knee soft and the foot steady. Use fingertips whenever needed.</p>
-                    <p><strong>Adjust:</strong> keep the other toes lightly on the floor or use a staggered stance if single-leg loading is not ready. No eyes-closed, cushion or wobble-board challenges at this stage.</p>
-                </article>
+        <section class="plan-section" id="strength" aria-labelledby="drills-heading">
+            <p class="section-kicker">2–3 days a week · After clearance</p>
+            <h2 id="drills-heading">Five ankle exercises</h2>
+            <p class="ankle-note">Start once single-leg work and light resistance feel comfortable. Otherwise, try the <a href="#progress">easier progression</a>.</p>
+            <div class="ankle-player">
+                <div class="ankle-picker" hidden>
+                    <button type="button" data-action="previous" aria-label="Previous exercise">←</button>
+                    <select aria-label="Choose an ankle exercise"></select>
+                    <button type="button" data-action="next" aria-label="Next exercise">→</button>
+                </div>
+                <div class="ankle-demo" hidden>
+                    <div class="ankle-scene">
+                        <canvas role="img"></canvas>
+                        <span class="ankle-phase"></span>
+                    </div>
+                    <div class="ankle-controls">
+                        <button type="button" data-action="play">Pause</button>
+                        <button type="button" data-action="restart">Restart</button>
+                        <button type="button" data-action="zoom">Foot view</button>
+                    </div>
+                    <input type="range" value="0" min="0" max="1000" aria-label="Scrub through the movement">
+                </div>
+                <div class="ankle-steps" aria-live="polite" aria-atomic="true">
+                    <article data-drill="calf">
+                        <h3>Single-leg calf raise</h3>
+                        <p class="ankle-dose">3 sets × 12–16 reps per side</p>
+                        <p><strong>Setup:</strong> Rest one foot lightly on a stable step in front. Keep your weight on the floor foot. Hold a rail if needed.</p>
+                        <p><strong>Move:</strong> Lift the floor heel, pause on the ball of the foot, then lower slowly.</p>
+                        <p><strong>Cue:</strong> Rise straight up without rolling out.</p>
+                    </article>
+                    <article data-drill="tib">
+                        <h3>Tibialis raise</h3>
+                        <p class="ankle-dose">3 sets × 12–16 reps · Both feet</p>
+                        <p><strong>Setup:</strong> Lean your hips against a sturdy counter with both feet a short step forward. Brace your hands behind you.</p>
+                        <p><strong>Move:</strong> Lift both forefeet toward your shins. Lower slowly until your feet are flat.</p>
+                        <p><strong>Cue:</strong> Keep both heels heavy and knees still.</p>
+                    </article>
+                    <article data-drill="inversion">
+                        <h3>Banded ankle inversion</h3>
+                        <p class="ankle-dose">3 sets × 12–16 reps per side</p>
+                        <p><strong>Setup:</strong> Sit and cross one ankle over the other thigh. Loop a light band around both forefeet. The floor foot anchors it.</p>
+                        <p><strong>Move:</strong> Turn the upper sole inward, lifting the big-toe edge against the band. Ease back to neutral.</p>
+                        <p><strong>Cue:</strong> Keep the crossed knee still.</p>
+                    </article>
+                    <article data-drill="eversion">
+                        <h3>Banded ankle eversion</h3>
+                        <p class="ankle-dose">3 sets × 12–16 reps per side</p>
+                        <p><strong>Setup:</strong> Sit with feet hip-width apart and a light loop around both forefeet. Plant both heels.</p>
+                        <p><strong>Move:</strong> Keep one foot still. Turn the other forefoot out, lifting the little-toe edge, then return slowly.</p>
+                        <p><strong>Cue:</strong> Knees face forward. Don’t slide the heel.</p>
+                    </article>
+                    <article data-drill="taps">
+                        <h3>Single-leg balance taps</h3>
+                        <p class="ankle-dose">3 × 6–8 taps each way, per leg</p>
+                        <p><strong>Setup:</strong> Stand on one leg, knee soft. Use support if needed.</p>
+                        <p><strong>Move:</strong> Tap the free toes in front, to the side and behind. Return to center between taps.</p>
+                        <p><strong>Cue:</strong> Keep your weight on the standing foot.</p>
+                    </article>
+                </div>
             </div>
+            <p class="ankle-source">Targets from <a href="https://www.youtube.com/shorts/JdlyIcn_eEE">Nick · Running Strength Coach ↗</a>. Rest as needed. Stop for pain, swelling or giving way. <a href="#start">Check readiness</a> before training.</p>
         </section>
         <section class="plan-section" id="progress">
-            <p class="section-kicker">Stage 2 · After repeated comfortable sessions</p>
-            <h2>Make control more demanding</h2>
-            <p>Progress only when the current version is smooth, there is no giving way and the next-day response stays quiet. Change one variable at a time.</p>
-            <ul class="compact-list">
-                <li><strong>Calf strength:</strong> gradually shift more load onto the recovering side, then work toward supported single-leg raises. Begin with 2 × 6–8 and build toward 2 × 12 with consistent height; reduce repetitions when increasing difficulty. Progress straight- and bent-knee versions separately.</li>
-                <li><strong>Balance:</strong> reduce fingertip support. Once 30 seconds is comfortable, add slow taps with the free foot in front, to the side and behind: 2 rounds of 3 taps each direction per leg. Keep the standing foot planted and use a small reach.</li>
-                <li><strong>Daily movement:</strong> build comfortable level walking before hills, uneven ground or long stair sessions. Gradually restore squat and split-squat range and load without limping or shifting away from the recovering side.</li>
-                <li><strong>Review:</strong> compare calf-raise height/endurance, ankle movement and balance with the other side and prior ability. Similar sides are useful information, not proof that the ankle is ready for impact.</li>
-            </ul>
+            <p class="section-kicker">Easier progression · No band</p>
+            <h2>Build up to the five exercises</h2>
+            <details>
+                <summary>Stage 1 · Supported strength and balance</summary>
+                <p>Use a stable support and a firm surface. Start with the easiest version. Rest 30–45 seconds between sets, longer if needed. Train both sides where applicable.</p>
+                <div class="card-grid">
+                    <article class="plan-card">
+                        <h3>01 · Gentle knee-over-toes glide</h3>
+                        <p><strong>Dose:</strong> 1 × 6–8 per side.</p>
+                        <p><strong>Setup:</strong> face a wall, place one foot a short distance from it and use your hands for balance.</p>
+                        <p><strong>Move:</strong> bend that knee toward the wall over the middle toes while keeping the heel down, then return. Start close enough that the movement is comfortable.</p>
+                        <p><strong>Cue:</strong> small smooth movement, not a deep stretch. Do not force a front-of-ankle pinch or pain above the joint. This is the mobility component, not the whole routine.</p>
+                    </article>
+                    <article class="plan-card">
+                        <h3>02 · Supported calf raise</h3>
+                        <p><strong>Dose:</strong> 2 × 8–12; begin with both feet sharing the load.</p>
+                        <p><strong>Setup:</strong> stand near a wall, feet hip width, hands lightly supporting balance.</p>
+                        <p><strong>Move:</strong> raise heels slowly, pause briefly and lower over about three seconds. Keep pressure spread across the forefoot; do not roll onto the outside edge.</p>
+                        <p><strong>Alternate sessions:</strong> use straight knees one session and a small, maintained knee bend the next. Choose one version per session at first. If standing is not comfortable, ask your clinician for a seated starting version.</p>
+                    </article>
+                    <article class="plan-card">
+                        <h3>03 · Outward ankle press</h3>
+                        <p><strong>Dose:</strong> 3 × 10-sec gentle holds per side, resting 10–20 sec between holds.</p>
+                        <p><strong>Setup:</strong> sit in a stable chair with the knee pointing forward. Place the outer edge of the forefoot against a wall, leaving the ankle bone clear of the wall.</p>
+                        <p><strong>Move:</strong> gently try to move the forefoot outward into the wall without actually moving it. Keep the knee and hip still; release slowly.</p>
+                        <p><strong>Cue:</strong> easy pressure, around 3–4/10 effort, not a maximal push. Skip if it reproduces pain, especially above the ankle. A clinician can later progress this to moving resistance.</p>
+                    </article>
+                    <article class="plan-card">
+                        <h3>04 · Supported single-leg balance</h3>
+                        <p><strong>Dose:</strong> 2 × 20–30 sec per side.</p>
+                        <p><strong>Setup:</strong> stand beside a wall or stable counter on firm ground, eyes open.</p>
+                        <p><strong>Move:</strong> shift onto one foot and lift the other only when comfortable. Keep the standing knee soft and the foot steady. Use fingertips whenever needed.</p>
+                        <p><strong>Adjust:</strong> keep the other toes lightly on the floor or use a staggered stance if single-leg loading is not ready. No eyes-closed, cushion or wobble-board challenges at this stage.</p>
+                    </article>
+                </div>
+            </details>
+            <details>
+                <summary>Stage 2 · Progress to single-leg work</summary>
+                <p>Progress only when the current version is smooth, there is no giving way and the next-day response stays quiet. Change one variable at a time.</p>
+                <ul class="compact-list">
+                    <li><strong>Calf strength:</strong> gradually shift more load onto the recovering side, then work toward supported single-leg raises. Begin with 2 × 6–8 and build toward 2 × 12 with consistent height; reduce repetitions when increasing difficulty. Progress straight- and bent-knee versions separately.</li>
+                    <li><strong>Balance:</strong> reduce fingertip support. Once 30 seconds is comfortable, add slow taps with the free foot in front, to the side and behind: 2 rounds of 3 taps each direction per leg. Keep the standing foot planted and use a small reach.</li>
+                    <li><strong>Daily movement:</strong> build comfortable level walking before hills, uneven ground or long stair sessions. Gradually restore squat and split-squat range and load without limping or shifting away from the recovering side.</li>
+                    <li><strong>Review:</strong> compare calf-raise height/endurance, ankle movement and balance with the other side and prior ability. Similar sides are useful information, not proof that the ankle is ready for impact.</li>
+                </ul>
+            </details>
         </section>
         <section class="plan-section" id="return">
             <p class="section-kicker">Stage 3 · Return to impact is a separate decision</p>
@@ -111,17 +176,17 @@
             <p class="section-kicker">Long-term habit · once the current stage is tolerated</p>
             <h2>Fit it around the existing plan</h2>
             <ul class="compact-list">
-                <li><strong>Monday, Thursday and Saturday:</strong> use the 10–12 min block after training or separately. It replaces the optional calf/tibialis finisher on leg day. Once track work returns, do strength afterward or separately, not to fatigue before landings.</li>
+                <li><strong>Monday, Thursday and optionally Saturday:</strong> do the <a href="#strength">five exercises</a> or the appropriate easier stage after training or separately. It replaces the optional calf/tibialis finisher on leg day. Once track work returns, do strength afterward or separately, not to fatigue before landings.</li>
                 <li><strong>Before leg work or running:</strong> use the <a href="warmup.html#ankle-primer">short ankle primer</a>. This easy preparation does not replace the strength block.</li>
                 <li><strong>Maintenance:</strong> once normal training is restored, keep strength and balance 2–3 times weekly. Progress toward appropriate resistance rather than indefinitely adding repetitions.</li>
                 <li><strong>Support:</strong> discuss a brace or taping for the return to higher-risk activities with your clinician. It may reduce repeat sprain risk but does not replace rehabilitation.</li>
             </ul>
-            <p class="cut-rule"><strong>Why this is different from stretching:</strong> mobility addresses available range; calf and outward ankle work develop force capacity; balance and later landing practice develop control. This can reduce risk, especially after a previous sprain, but cannot guarantee injury prevention.</p>
+            <p class="cut-rule"><strong>Why this is different from stretching:</strong> mobility addresses available range; calf, shin and band work develop force capacity; balance and later landing practice develop control. This can reduce risk, especially after a previous sprain, but cannot guarantee injury prevention.</p>
         </section>
         <section class="plan-section" aria-labelledby="sources-title">
             <p class="section-kicker">Evidence + scope</p>
             <h2 id="sources-title">References for the progression</h2>
-            <p>The exercise doses and weekly placement are conservative planning examples for review with a clinician. They are not validated clearance thresholds or a diagnosis.</p>
+            <p>The workout targets and weekly placement are examples for review with a clinician. They are not validated clearance thresholds or a diagnosis.</p>
             <ul class="compact-list">
                 <li><a href="https://www.orthoinfo.org/diseases--conditions/sprained-ankle/">AAOS: ankle-sprain assessment and staged rehabilitation</a></li>
                 <li><a href="https://www.jospt.org/doi/10.2519/jospt.2021.0302">JOSPT guideline: progressive loading, exercise, balance and recurrence prevention</a></li>
@@ -130,6 +195,9 @@
             </ul>
         </section>
     </main>
+    <script src="../js/three-r128.min.js"></script>
+    <script src="../js/mobility-opening-studio.js"></script>
+    <script src="../js/ankle-3d.js"></script>
     <script src="../js/transitions.js"></script>
 </body>
 </html>
