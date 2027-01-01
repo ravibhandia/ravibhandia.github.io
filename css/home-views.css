@@ -10,7 +10,7 @@
     scroll-padding-top:30px;
 }
 [hidden]{display:none!important}
-[data-home="classic"] body{padding-top:0}
+[data-home="classic"] body{position:relative;padding-top:0}
 [data-home="classic"] .currently-reading-link::after{content:none}
 [data-home="gallery"] body{display:block;padding:0;font:400 16px/1.6 var(--sans)}
 [data-home="gallery"] ::selection{background:var(--accent);color:var(--bg)}
@@ -122,7 +122,7 @@ a.text-link{display:inline-block;font-size:.95rem;margin:32px 20px 0 0;padding-b
 [data-home="classic"] .masthead{display:none}
 [data-home="classic"] .page-content{padding-top:clamp(80px,12vh,132px)}
 .corners{
-    position:fixed;inset:0;pointer-events:none;z-index:5;
+    position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:5;
     --size:clamp(112px,13vw,172px);
     --edge:clamp(58px,6vw,84px);
 }
@@ -178,19 +178,14 @@ a.text-link{display:inline-block;font-size:.95rem;margin:32px 20px 0 0;padding-b
 .bolt .outline{stroke:#7f8272;stroke-width:1}
 .bolt .branches{stroke-width:1.15}
 .bolt path[fill]{filter:drop-shadow(0 0 5px #e5ab533b)}
-.corners .thread{stroke-width:8}
+@media(prefers-reduced-motion:no-preference){
+    .envelope .letter{transform:translateY(calc((1 - var(--near)) * 28px))}
+}
 .trace{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--near))}
 /* On narrow screens the previews unfold horizontally, clear of the text. */
 @media(max-width:900px){
-    [data-home="classic"]{scroll-padding-block:78px}
     [data-home="classic"] body{padding-bottom:86px}
     .corners{--edge:68px}
-    .corners::before,.corners::after{
-        content:"";position:absolute;left:0;right:0;height:78px;z-index:-1;
-        background:linear-gradient(var(--bg) 85%,transparent);
-    }
-    .corners::before{top:0;z-index:-1;display:none}
-    .corners::after{bottom:0;transform:rotate(180deg)}
     .hint{width:23px}
     .corner .peek{
         margin:0;height:var(--edge);width:max-content;padding:0 14px;
@@ -200,13 +195,11 @@ a.text-link{display:inline-block;font-size:.95rem;margin:32px 20px 0 0;padding-b
     .east .peek{flex-direction:row-reverse}
     .peek::before{display:none}
     .peek::after{content:"↗";font:14px var(--sans)}
-    .corners:has(.north.open)::before{display:block}
 }
 @media(max-width:420px){
     .corners{--edge:60px}
     .corner .peek{padding:0 10px;gap:8px}
     .peek>svg,.prints{width:66px}
-    .corners::after{height:70px}
 }
 @media(prefers-reduced-motion:reduce){
     .hint,.peek,.prints img{transition:none}

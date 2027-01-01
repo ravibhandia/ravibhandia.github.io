@@ -57,7 +57,7 @@
         select(link.dataset.view);
     }));
 
-    // Only the artwork moves. The four hit targets stay anchored to the viewport.
+    // The links live at the page corners. Only visible links should react.
     const anchors = [...corners.querySelectorAll('.corner')];
     const maze = corners.querySelector('.maze .trace');
     const walker = corners.querySelector('.walker');
@@ -90,6 +90,10 @@
     function approach(x, y) {
         const link = anchors[(y > innerHeight / 2 ? 2 : 0) + (x > innerWidth / 2 ? 1 : 0)];
         const box = link.getBoundingClientRect();
+        if (box.bottom <= 0 || box.top >= innerHeight) {
+            resetCorners();
+            return;
+        }
         const dx = x - box.left - box.width / 2;
         const dy = y - box.top - box.height / 2;
         const distance = Math.hypot(dx, dy);
@@ -134,7 +138,10 @@
     });
     window.addEventListener('blur', resetCorners);
     window.addEventListener('resize', resetCorners);
-    window.addEventListener('scroll', () => { if (touchPreview) resetCorners(); });
+    window.addEventListener('scroll', () => {
+        if (!active?.matches(':focus-visible')) resetCorners();
+    });
+    window.addEventListener('pageshow', resetCorners);
     window.addEventListener('popstate', () => display(readingView()));
     display(readingView());
 })();

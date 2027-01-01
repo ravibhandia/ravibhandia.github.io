@@ -33,7 +33,7 @@
     <meta name="theme-color" content="#1a1a1a">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/home-views.css?v=6">
+    <link rel="stylesheet" href="css/home-views.css?v=8">
 </head>
 <body>
     <header class="masthead">
@@ -103,17 +103,17 @@
         </div>
         <section class="currently-reading" id="shelf" aria-labelledby="currently-reading-heading">
             <p class="currently-reading-label" id="currently-reading-heading">Currently reading</p>
+            <a class="currently-reading-link" href="https://us.macmillan.com/books/9781466804968/thefixer/">
+                <span class="currently-reading-copy">
+                    <span class="currently-reading-title">The Fixer</span>
+                    <span class="currently-reading-meta">Bernard Malamud · novel</span>
+                </span>
+                <span class="currently-reading-arrow" aria-hidden="true">↗</span>
+            </a>
             <a class="currently-reading-link" href="https://www.desiderata.com/desiderata.html">
                 <span class="currently-reading-copy">
                     <span class="currently-reading-title">Desiderata</span>
                     <span class="currently-reading-meta">Max Ehrmann · prose poem</span>
-                </span>
-                <span class="currently-reading-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="currently-reading-link" href="https://tuttlepublishing.com/japan/the-chrysanthemum-and-the-sword-9784805319765">
-                <span class="currently-reading-copy">
-                    <span class="currently-reading-title">The Chrysanthemum and the Sword</span>
-                    <span class="currently-reading-meta">Ruth Benedict · cultural anthropology</span>
                 </span>
                 <span class="currently-reading-arrow" aria-hidden="true">↗</span>
             </a>
@@ -201,19 +201,27 @@
                 Tattoos
             </span>
         </a>
-        <a class="corner south east" href="one-line/index.html" aria-label="A single continuous line">
+        <a class="corner south east" href="mailto:ravi@bhandia.com" aria-label="Contact me">
             <svg class="hint" viewBox="0 0 28 28" aria-hidden="true">
-                <path d="M1 19C8 21 18 3 12 4S3 26 13 23s13-15 7-14-2 12 7 6"/>
+                <rect x="2.5" y="6" width="23" height="16" rx="1.5"/>
+                <path d="m3 7 11 9 11-9M3 21l7.5-8M25 21l-7.5-8"/>
             </svg>
             <span class="peek" aria-hidden="true">
-                <svg viewBox="350 248 820 470" class="thread">
-                    <path class="trace" pathLength="1" d="M390 610 C465 610 546 601 640 600 C584 600 540 557 540 500 C540 445 584 400 640 400 C696 400 740 445 740 500 C740 557 695 600 640 600 C639 567 640 531 640 500 L732 345 L811 500 L640 500 L811 500 L866 345 L732 345 L722 319 L700 319 C695 319 694 312 701 310 L752 310 C762 311 761 319 752 319 L722 319 L732 345 L811 500 C821 508 830 500 826 490 C822 480 809 480 805 489 C801 500 809 507 817 504 L846 510 L825 510 L811 500 L866 345 L940 500 L866 345 L855 304 C880 294 908 298 910 315 C912 330 896 334 889 324 C894 337 916 332 916 317 C917 295 887 284 855 294 L844 297 L866 345 L940 500 C941 534 940 568 940 600 C884 600 840 555 840 500 C840 444 884 400 940 400 C996 400 1040 444 1040 500 C1040 555 996 600 940 600 C1030 616 1125 629 1115 704"/>
+                <svg viewBox="0 0 160 120" class="envelope">
+                    <path d="M22 48 76 10q4-3 8 0l54 38v62H22Z" stroke="#a79576"/>
+                    <g class="letter">
+                        <rect x="37" y="19" width="86" height="62" rx="2" fill="#24221f"/>
+                        <path d="M50 34h24M50 44h60M50 54h45" stroke="#bca483"/>
+                        <path d="M101 31h9v6h-9z" fill="#dfc69e" stroke="none"/>
+                    </g>
+                    <path fill="#1a1a1a" d="M22 48 80 87 138 48v62H22Z"/>
+                    <path d="m22 110 47-30m69 30L91 80"/>
                 </svg>
-                A single line
+                Contact me
             </span>
         </a>
     </nav>
-  <script src="js/home-views.js?v=6"></script>
+  <script src="js/home-views.js?v=7"></script>
   <script src="js/transitions.js"></script>
   <script src="js/anti-ai.js"></script>
 </body>
